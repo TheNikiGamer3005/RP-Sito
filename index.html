@@ -561,7 +561,7 @@ body.mostra-update > header.hero, body.mostra-update > section{display:none}
     <h2 class="big" id="storeTitolo">Lo store.</h2>
     <p class="lead">Sostieni il server e distinguiti in città. Solo estetica: nessun vantaggio in gioco.</p>
     <div class="store-grid">
-      <div class="store-card" data-tipo="donazioni"><i class="ico"></i><h3>Donazioni</h3><p>Un aiuto a piacere per sostenere il server. Senza nulla in cambio.</p><ul class="store-pac"></ul><button type="button" disabled>Dona</button></div>
+      <div class="store-card" data-tipo="sostenitore"><i class="ico"></i><h3>Sostenitore</h3><p>Un cuore accanto al tuo nome in chat per 30 giorni. Aiuta il server a crescere.</p><ul class="store-pac"></ul><button type="button" disabled>Diventa sostenitore</button></div>
       <div class="store-card" data-tipo="gradi"><i class="ico"></i><h3>Gradi</h3><p>Gradi cosmetici per distinguerti in città.</p><ul class="store-pac"></ul><button type="button" disabled>Scegli un grado</button></div>
       <div class="store-card" data-tipo="bitmit"><i class="ico"></i><h3>Bitmit</h3><p>La moneta dello store, per comprare oggetti speciali solo cosmetici.</p><ul class="store-pac"></ul><button type="button" disabled>Ottieni Bitmit</button></div>
     </div>
@@ -959,7 +959,7 @@ document.getElementById('copy').addEventListener('click',async e=>{
     salute:{tessera:'PUH-48213',gruppo:'A+',allergia:'Nessuna',fratture:[]},
     animali:[{nome:'Biscotto',specie:'Cane',colore:'marrone',fame:70,sete:55,umore:90,salute:100,aCasa:true,malato:false}],
     statistiche:{minutiGiocati:2870,kmPiedi:41.2,morti:3,primoAccesso:ora-40*24*h,ultimoAccesso:ora}}};
-  DEMO.giocatore.conto.minutiStipendio=38;DEMO.giocatore.conto.carte=[{ultime:'4821',attiva:true}];
+  DEMO.giocatore.scuola={classe:'3B',media:7.08,presenze:18,assenze:2,medie:{Matematica:6.75,Storia:8,Inglese:5.5,Scienze:8.08},voti:[{materia:'Inglese',voto:5.5,tipo:'scritto',insegnante:'Laura Neri',data:ora-20*h},{materia:'Matematica',voto:7.25,tipo:'orale',insegnante:'Marco Vitale',data:ora-50*h,nota:'Equazioni'},{materia:'Storia',voto:8,tipo:'orale',insegnante:'Sara Conti',data:ora-74*h}],note:[]};DEMO.giocatore.conto.minutiStipendio=38;DEMO.giocatore.conto.carte=[{ultime:'4821',attiva:true}];
   const DEMO_PORTA={entrato:false,discordAttivo:true,telegramAttivo:true};
   const DEMO_CODICE={entrato:true,collegato:false,discord:{nome:'esempio_rp'},codice:'K7P2QX',scade:ora+10*60e3};
 
@@ -1000,6 +1000,37 @@ document.getElementById('copy').addEventListener('click',async e=>{
     box.querySelector('#sett').addEventListener('change',e=>caricaStatistiche(e.target.value));
   }
   const MOV_AZ={VERSAMENTO:['Versamento','p'],PRELIEVO:['Prelievo','m'],STIPENDIO:['Stipendio','m'],INSTALLATA:['Cassaforte installata',''],RIMOSSA:['Cassaforte rimossa',''],PIN:['PIN cambiato','']};
+
+  /* registro elettronico (MillenniumScuola + Portale 1.7.0) */
+  const VC=v=>v==null?'var(--muted)':v>=6?'#1f9d55':'#e0331f';
+  const fv=v=>{if(v==null)return'–';const i=Math.floor(v),f=v-i;return f<.01?''+i:Math.abs(f-.25)<.01?i+'+':Math.abs(f-.5)<.01?i+'½':Math.abs(f-.75)<.01?(i+1)+'-':v.toFixed(2).replace('.',',')};
+  const fm=v=>v==null?'–':Number(v).toFixed(2).replace('.',',');
+  const TIPO_V={scritto:'Scritto',orale:'Orale',pratico:'Pratico'};
+  function registroScuola(box,r,scelta){
+    if(!r||!r.attivo){box.innerHTML='<h3>Registro elettronico</h3><div class="vuoto">Nessun registro: manca il plugin della scuola.</div>';return}
+    const cl=r.classi||[],c=cl.find(x=>x.classe===scelta)||cl[0],mat=r.materie||[],k=c?c.classe:null;
+    const sel=cl.length?`<label class="sr" for="regClasse">Classe</label><select id="regClasse">${cl.map(x=>`<option value="${esc(x.classe)}"${x===c?' selected':''}>Classe ${esc(x.classe)} · ${x.studenti.length}</option>`).join('')}</select>`:'';
+    const tab=c?`<div class="stat-scroll"><table class="stat"><thead><tr><th scope="col">Studente</th>${mat.map(m=>`<th scope="col">${esc(m)}</th>`).join('')}<th scope="col">Media</th><th scope="col">Presenze</th><th scope="col">Assenze</th><th scope="col">Note</th></tr></thead>
+      <tbody>${c.studenti.map(s=>`<tr><td>${esc(s.nome)}${s.nick&&s.nick!==s.nome?` <em>${esc(s.nick)}</em>`:''}</td>${mat.map(m=>{const v=(s.medie||{})[m];return v==null?'<td class="zero">–</td>':`<td style="color:${VC(v)}">${fm(v)}</td>`}).join('')}<td style="font-weight:700;color:${VC(s.media)}">${fm(s.media)}</td><td${s.presenze?'':' class="zero"'}>${s.presenze}</td><td${s.assenze?'':' class="zero"'}>${s.assenze}</td><td${s.note?' style="color:#e0331f;font-weight:600"':' class="zero"'}>${s.note}</td></tr>`).join('')}</tbody></table></div>`
+      :'<div class="vuoto">Nessuno studente iscritto. Li iscrive la segreteria in gioco.</div>';
+    const lez=(r.lezioni||[]).filter(l=>!k||!l.classe||l.classe===k),vt=(r.voti||[]).filter(v=>!k||v.classe===k);
+    const durata=l=>l.fine>l.inizio?Math.max(1,Math.round((l.fine-l.inizio)/6e4))+' min':'in corso';
+    const blocco=(t,html,vuoto)=>`<div style="min-width:0"><h3>${t}</h3>${html||`<div class="vuoto">${vuoto}</div>`}</div>`;
+    const L=lez.length?`<div class="lista">${lez.map(l=>`<div>${esc(l.materia)}${l.classe?' · '+esc(l.classe):''}<em>${esc(l.insegnante||'')} · ${quando(l.inizio)} · ${durata(l)}${l.argomento?' · '+esc(l.argomento):''}</em></div><div class="m">${l.presenti} pres.<em>${l.assenti} ass.</em></div>`).join('')}</div>`:'';
+    const V=vt.length?`<div class="lista">${vt.map(v=>`<div>${esc(v.studente)} · ${esc(v.materia)}<em>${TIPO_V[v.tipo]||esc(v.tipo||'')} · ${esc(v.insegnante||'')} · ${quando(v.data)}${v.nota?' · '+esc(v.nota):''}</em></div><div class="m" style="font-weight:700;font-size:18px;color:${VC(v.voto)}">${fv(v.voto)}</div>`).join('')}</div>`:'';
+    const N=(r.note||[]).length?`<div class="lista">${r.note.map(n=>`<div>${esc(n.testo)}<em>${esc(n.studente)} · ${esc(n.insegnante||'')} · ${quando(n.data)}</em></div><div></div>`).join('')}</div>`:'';
+    box.innerHTML=`<div class="stat-testa"><h3>Registro elettronico</h3>${sel}</div><div class="nota">Medie per materia · in rosso sotto il 6</div>${tab}
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;margin-top:26px">${blocco('Lezioni',L,'Nessuna lezione.')}${blocco('Ultimi voti',V,'Nessun voto.')}${blocco('Note disciplinari',N,'Nessuna nota.')}</div>`;
+    const s=box.querySelector('#regClasse');if(s)s.addEventListener('change',e=>registroScuola(box,r,e.target.value));
+  }
+  function schedaScuola(sc){
+    if(!sc)return'';
+    const voti=sc.voti||[],note=sc.note||[];
+    return `<div class="acard w6"><h3>Scuola · registro</h3><div class="medio">Classe ${esc(sc.classe)}${sc.media!=null?` · media <span style="color:${VC(sc.media)}">${fm(sc.media)}</span>`:''}</div>
+      <div class="nota">${sc.presenze||0} presenze · ${sc.assenze||0} assenze${note.length?` · <span style="color:#e0331f">${note.length} ${note.length===1?'nota':'note'}</span>`:''}</div>
+      ${Object.keys(sc.medie||{}).length?`<div class="chips2">${Object.entries(sc.medie).map(([m,v])=>`<span>${esc(m)} · <b style="color:${VC(v)}">${fm(v)}</b></span>`).join('')}</div>`:''}
+      ${voti.length||note.length?`<div class="lista">${voti.map(v=>`<div>${esc(v.materia)}<em>${TIPO_V[v.tipo]||esc(v.tipo||'')} · ${esc(v.insegnante||'')} · ${quando(v.data)}${v.nota?' · '+esc(v.nota):''}</em></div><div class="m" style="font-weight:700;font-size:18px;color:${VC(v.voto)}">${fv(v.voto)}</div>`).join('')}${note.map(n=>`<div style="color:#e0331f">Nota · ${esc(n.testo)}<em>${esc(n.insegnante||'')} · ${quando(n.data)}</em></div><div></div>`).join('')}</div>`:'<div class="vuoto">Ancora nessun voto.</div>'}</div>`;
+  }
   function caricaAzienda(){
     const box=document.getElementById('gest');if(!box)return;
     (demo?Promise.reject():fetch('/api/azienda',{credentials:'same-origin',cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}))
@@ -1014,7 +1045,9 @@ document.getElementById('copy').addEventListener('click',async e=>{
     const mov=`<div class="acard w3"><h3>Movimenti</h3>${(a.movimenti||[]).length?`<div class="lista">${a.movimenti.map(m=>{const[t,c]=MOV_AZ[m.tipo]||[m.tipo,''];return `<div>${t}${m.verso?' a '+esc(m.verso):''}<em>${esc(m.chi||'')} · ${quando(m.data)}</em></div><div class="${c}">${m.importo?(c==='p'?'+ ':c==='m'?'− ':'')+EUR.format(m.importo):''}</div>`}).join('')}</div>`:'<div class="vuoto">Nessun movimento.</div>'}</div>`;
     const dip=`<div class="acard w3"><h3>Dipendenti</h3><div class="medio">${(a.dipendenti||[]).length}</div>${(a.dipendenti||[]).map((p,i)=>`<div class="dip"><div><b>${esc(p.nome||'?')}</b> <span class="pill ${p.online?'ok':'off'}" style="padding:1px 7px"><i></i>${p.online?'in gioco':'fuori'}</span><em>${pulito(p.ruolo)}${p.ultimoStipendio?' · ultimo '+EUR.format(p.ultimoStipendio.importo)+' '+quando(p.ultimoStipendio.data):''}</em></div><form class="paga" data-nick="${esc(p.nome||'')}"><label class="sr" for="imp${i}">Importo per ${esc(p.nome||'')}</label><input id="imp${i}" type="number" min="1" step="1" placeholder="€" inputmode="numeric" required><button type="submit">Paga</button></form></div>`).join('')}<p class="nota" id="esitoPaga" role="status" style="margin-top:10px"></p></div>`;
     const st='<div class="acard w6" id="stat"><h3>Statistiche della settimana</h3><div class="vuoto">Caricamento…</div></div>';
-    box.innerHTML=`<div class="agrid">${cf}${casse}${mov}${dip}${st}</div>`;
+    const reg=a.registro?'<div class="acard w6" id="reg"></div>':'';
+    box.innerHTML=`<div class="agrid">${cf}${casse}${mov}${dip}${reg}${st}</div>`;
+    if(a.registro)registroScuola(box.querySelector('#reg'),a.registro);
     caricaStatistiche();
     box.querySelectorAll('form.paga').forEach(f=>f.addEventListener('submit',ev=>{ev.preventDefault();
       const imp=f.querySelector('input').value,out=document.getElementById('esitoPaga');
@@ -1106,7 +1139,7 @@ document.getElementById('copy').addEventListener('click',async e=>{
     const stat=`<div class="acard w3"><h3>In città</h3><div class="medio">${ore!=null?ore+(ore===1?' ora':' ore')+' giocate':'Cittadino'}</div><div class="kv"><span>Cittadino dal</span><b>${giorno(st.primoAccesso)}</b><span>Ultimo accesso</span><b>${g.online?'adesso':giorno(st.ultimoAccesso)}</b>${st.kmPiedi!=null?`<span>A piedi</span><b>${st.kmPiedi.toLocaleString('it-IT')} km</b>`:''}${st.morti!=null?`<span>Morti</span><b>${st.morti}</b>`:''}</div></div>`;
     const schede=l?.gestore?`<div class="schede" role="tablist"><button type="button" data-t="personale" aria-selected="${tab==='personale'}">La mia area</button><button type="button" data-t="azienda" aria-selected="${tab==='azienda'}">Gestionale · ${pulito(l.aziendaNome)}</button></div>`:'';
     if(l?.gestore&&tab==='azienda')return head+schede+'<div id="gest"><p class="nota" style="margin-top:28px">Caricamento…</p></div>';
-    return head+schede+`<div class="agrid">${conto}${lavoro}${veic}${fasc}${casa}${telefono}${salute}${animali}${stat}${org}</div>`;
+    return head+schede+`<div class="agrid">${conto}${lavoro}${veic}${fasc}${casa}${telefono}${salute}${animali}${stat}${schedaScuola(g.scuola)}${org}</div>`;
   }
   route();
 })();
@@ -1247,7 +1280,7 @@ document.getElementById('copy').addEventListener('click',async e=>{
   var BASE=[
     {id:'b3',d:'2026-11-11',v:'Sito',t:'nuovo',h:'Animazioni sul sito',x:'Comparsa dolce delle sezioni, numeri che contano, nastro dello store che si srotola.'},
     {id:'b2',d:'2026-11-11',v:'Sito',t:'nuovo',h:'Nasce il Forum',x:'Approvazioni kill, approvazioni mafie, proposte, proposte per eventi e altro. Per ora con dati di prova.'},
-    {id:'b1',d:'2026-11-11',v:'Sito',t:'nuovo',h:'Lo Store (chiuso per ora)',x:'Donazioni, Gradi e Bitmit sono in preparazione: apriranno più avanti.'}
+    {id:'b1',d:'2026-11-11',v:'Sito',t:'nuovo',h:'Lo Store (chiuso per ora)',x:'Gradi, Bitmit e Sostenitore sono in preparazione: apriranno più avanti.'}
   ];
   var K='mrp_upd',KA='mrp_admin',rem=[];
   function ls(k){try{return localStorage.getItem(k)}catch(e){return null}}
@@ -1338,7 +1371,7 @@ b.textContent=v.muted?'🔇 Attiva audio':'🔊 Audio attivo';b.setAttribute('ar
    CHIUSO finché STORE.aperto=false: nessun prezzo, nessun pagamento. Per aprirlo (solo quando Tebex ha approvato lo store
    e il Wallet è collegato): aperto:true, togliere `inert` da .store-in e il div .blocco (poi animazione del nastro tagliato).
    Lo staff (localStorage mrp_admin=1) vede già i pacchetti veri, ma sotto il nastro.
-   Il pacchetto va nel riquadro che ha nel nome o nella categoria "don" / "grad" / "bitmit" (altrimenti Bitmit).
+   Il pacchetto va nel riquadro che ha nel nome o nella categoria "sosten" / "grad" / "bitmit" (altrimenti Bitmit).
    In Tebex il comando di consegna è: bitmit dai {id} <n>. */
 (function(){
   var STORE={aperto:false,token:'15ehr-676f22e97618f6ce608fd5dbf6a4930415bf8cc9',api:'https://headless.tebex.io/api'};
@@ -1349,7 +1382,7 @@ b.textContent=v.muted?'🔇 Attiva audio':'🔊 Audio attivo';b.setAttribute('ar
   function dice(t){if(msg)msg.textContent=t||''}
   function esc(t){return String(t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
   function soldi(v,cur){try{return new Intl.NumberFormat('it-IT',{style:'currency',currency:cur||'EUR'}).format(v)}catch(e){return v+' '+(cur||'€')}}
-  function tipo(nome){nome=(nome||'').toLowerCase();if(nome.indexOf('don')>=0)return'donazioni';if(nome.indexOf('grad')>=0||nome.indexOf('rank')>=0)return'gradi';return'bitmit'}
+  function tipo(nome){nome=(nome||'').toLowerCase();if(nome.indexOf('sosten')>=0)return'sostenitore';if(nome.indexOf('grad')>=0||nome.indexOf('rank')>=0)return'gradi';return'bitmit'}
   function chiama(url,opz){return fetch(url,Object.assign({headers:{'Content-Type':'application/json',Accept:'application/json'}},opz||{})).then(function(r){return r.json().then(function(j){if(!r.ok)throw j;return j})})}
   function caricaTebexJs(){return new Promise(function(ok,no){if(window.Tebex)return ok();var s=document.createElement('script');s.src='https://js.tebex.io/v/1.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
 
@@ -1363,7 +1396,7 @@ b.textContent=v.muted?'🔇 Attiva audio':'🔊 Audio attivo';b.setAttribute('ar
       li.querySelector('button').addEventListener('click',function(){compra(p)});
       card.appendChild(li);n++;
     })});
-    if(!n)dice('Nessun pacchetto nello store.');else if(!STORE.aperto)dice('Anteprima staff: '+n+' pacchetti da Tebex (lo store è chiuso).');
+    if(!n)dice('Nessun pacchetto nello store.');else if(!STORE.aperto)dice('Anteprima staff: '+n+(n==1?' pacchetto':' pacchetti')+' da Tebex (lo store è chiuso).');
   }).catch(function(){dice('Store non raggiungibile in questo momento.')});
 
   function compra(p){
