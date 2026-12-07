@@ -9,8 +9,8 @@
 <meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)">
 <meta name="description" content="MillenniumRP: server Minecraft roleplay. Lavori, veicoli, economia e area personale del cittadino.">
 <title>MillenniumRP</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
+<!-- Google Fonts: caricati SOLO se il visitatore accetta i "contenuti esterni" (banner cookie). Senza consenso: font di sistema. -->
+<script>try{var c=JSON.parse(localStorage.getItem('mrp_consenso')||'null');if(c&&c.esterni){var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap';document.head.appendChild(l)}}catch(e){}</script>
 <style>
 /* Layout: sezioni a tutta larghezza alternate chiaro/scuro, titoli enormi centrati, lavori come griglia di cubi apribili */
 :root{
@@ -196,6 +196,33 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .blocco .pezzo b{display:block;width:100%;height:58%;background:#f5c400;color:#111;display:flex;align-items:center;justify-content:space-around;white-space:nowrap;overflow:hidden;font-weight:800;font-size:clamp(12px,1.6vw,19px);letter-spacing:.16em;text-transform:uppercase;border-top:2px solid #111;border-bottom:2px solid #111}
 @media (max-width:820px){.store-grid{grid-template-columns:1fr}.store-card{min-height:0}}
 @media (max-width:560px){#store{padding-block:72px}.store-card{padding:22px}}
+
+/* ---------- Legale + banner cookie (07/12) ---------- */
+body.mostra-legale > header.hero, body.mostra-legale > section{display:none}
+#legale{padding-block:56px 110px;min-height:70vh}
+#legale .wrap{max-width:780px}
+#legale h1{font-size:clamp(34px,6vw,60px);line-height:1.05;margin-bottom:8px}
+#legale h2{font-size:21px;margin:30px 0 8px}
+#legale p,#legale li{font-size:15.5px;line-height:1.6;color:var(--fg)}
+#legale ul{padding-left:20px;margin:6px 0}
+#legale table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+#legale th,#legale td{text-align:left;border-bottom:1px solid var(--line);padding:8px 6px;vertical-align:top}
+#legale .agg{color:var(--muted);font-size:13px}
+#legale .l-tab{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 26px}
+#legale .l-tab a{border:1px solid var(--line);border-radius:980px;padding:6px 14px;font-size:14px;color:var(--fg)}
+#legale .l-tab a[aria-current]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+footer .leg a{color:var(--muted);margin-left:14px}footer .leg a:first-child{margin-left:0}
+footer button.leg-b{font:inherit;background:none;border:0;color:var(--muted);cursor:pointer;padding:0;margin-left:14px;text-decoration:underline}
+#cookie{position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;max-width:560px;margin:0 auto;background:var(--tile);color:var(--fg);border:1px solid var(--line);border-radius:18px;padding:20px 20px 16px;box-shadow:0 12px 40px rgba(0,0,0,.25);font-size:14px;line-height:1.5}
+#cookie[hidden]{display:none}
+#cookie h3{font-size:17px;margin:0 0 6px;padding-right:28px}
+#cookie .x{position:absolute;top:12px;right:14px;background:none;border:0;font-size:20px;color:var(--muted);cursor:pointer}
+#cookie .r{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+#cookie .r button{flex:1 1 120px;font:inherit;font-weight:600;border-radius:980px;padding:10px 14px;cursor:pointer;border:1px solid var(--fg);background:var(--fg);color:var(--bg)}
+#cookie .r button.g{background:none;color:var(--fg)}
+#cookie label{display:flex;gap:10px;align-items:flex-start;margin-top:10px}
+#cookie .scelte{margin-top:8px}
+#cookie a{text-decoration:underline}
 
 /* ---------- Forum (11/11) ---------- */
 body.mostra-forum > header.hero, body.mostra-forum > section{display:none}
@@ -577,8 +604,20 @@ body.mostra-update > header.hero, body.mostra-update > section{display:none}
 
 <main id="update" hidden><div class="wrap" id="updateWrap"></div></main>
 <main id="forum" hidden><div class="wrap" id="forumWrap"></div></main>
+<main id="legale" hidden><div class="wrap" id="legaleWrap"></div></main>
 
-<footer><div class="wrap"><span>MillenniumRP · server roleplay non ufficiale, non affiliato a Mojang o Microsoft.</span><span>Regolamento · Staff · Discord</span></div></footer>
+<footer><div class="wrap"><span>MillenniumRP · Non è un prodotto ufficiale Minecraft. Non approvato né associato a Mojang o Microsoft.</span><span class="leg"><a href="#privacy">Privacy</a><a href="#cookie-policy">Cookie</a><a href="#termini">Termini</a><a href="#note-legali">Note legali</a><button type="button" class="leg-b" id="apriCookie">Preferenze cookie</button></span></div></footer>
+
+<div id="cookie" role="dialog" aria-modal="false" aria-labelledby="ckT" hidden>
+  <button type="button" class="x" aria-label="Chiudi e rifiuta" data-c="no">×</button>
+  <h3 id="ckT">Cookie e contenuti esterni</h3>
+  <p>Usiamo solo strumenti tecnici necessari (login, preferenze). Con il tuo consenso carichiamo anche i caratteri di Google Fonts, che invia il tuo indirizzo IP a Google. Nessuna pubblicità, nessun tracciamento. <a href="#cookie-policy">Cookie policy</a></p>
+  <div class="scelte" hidden>
+    <label><input type="checkbox" checked disabled> <span><b>Tecnici</b> — sempre attivi: accesso all'area personale, scelte sul sito, questo banner.</span></label>
+    <label><input type="checkbox" id="ckEst"> <span><b>Contenuti esterni</b> — Google Fonts (caratteri del sito).</span></label>
+  </div>
+  <div class="r"><button type="button" class="g" data-c="no">Rifiuta</button><button type="button" class="g" data-c="pers">Personalizza</button><button type="button" data-c="si">Accetta</button></div>
+</div>
 
 <script>
 /* =========================================================
@@ -606,7 +645,7 @@ const AZIENDE = [
    cosa:"Controlli su soldi, aziende e merci. Contrabbando, evasione, sequestri.",
    veicoli:[], reparti:["Gorilla (con l'Aeroporto)"],
    gradi:["Generale","Vice Comandante","Capitano","Tenente","Maresciallo Capo","Vice Maresciallo","Maresciallo Ordinario","Brigadiere Capo","Vice Brigadiere","Brigadiere Ordinario","Brigadiere Semplice","Brigadiere Scelto","Agente Scelto","Agente Semplice","Allievo Finanziere"]},
-  {id:"carabinieri", nome:"CMS - Corpo Militare di Sicurezza", corto:"CMS", settore:"Sicurezza", colore:"#7a1e2c", sigla:"CMS",
+  {id:"cms", nome:"CMS - Corpo Militare di Sicurezza", corto:"CMS", settore:"Sicurezza", colore:"#7a1e2c", sigla:"CMS",
    direttore:{nome:"",grado:"Comandante"}, vice:{nome:"",grado:"Vice Comandante"},
    cosa:"Forza militare di sicurezza: presidio del territorio dalla caserma nel bosco, controlli e indagini insieme alle altre forze dell'ordine.",
    veicoli:["Auto del CMS","Jeep del CMS","Elicottero del CMS"], reparti:["Gorilla (con l'Aeroporto)"], gradi:["Comandante","Vice Comandante","Maresciallo","Brigadiere","Appuntato","Agente Scelto","Agente","Allievo agente"]},
@@ -678,10 +717,6 @@ const AZIENDE = [
   {id:"fabbro", nome:"Fabbro", settore:"Commercio", colore:"#6b6e75", sigla:"F",
    direttore:{nome:"",grado:"Direttore"}, vice:{nome:"",grado:"Vice Direttore"},
    cosa:"Lavori in metallo, chiavi e serrature.",
-   veicoli:[], reparti:[], gradi:[]},
-  {id:"posta", nome:"Posta", settore:"Trasporti", colore:"#e8b100", sigla:"✉",
-   direttore:{nome:"",grado:"Direttore"}, vice:{nome:"",grado:"Vice Direttore"},
-   cosa:"Lettere e pacchi da un capo all'altro della città.",
    veicoli:[], reparti:[], gradi:[]},
   {id:"amazon", nome:"Amazon", settore:"Trasporti", colore:"#ff9900", sigla:"A",
    direttore:{nome:"FrazyuYT",discord:"FrazyuYT",grado:"Direttore"}, vice:{nome:"QuickBed",discord:"blackoutvalido",grado:"Vice Direttore"},
@@ -1420,6 +1455,92 @@ b.textContent=v.muted?'🔇 Attiva audio':'🔊 Audio attivo';b.setAttribute('ar
     }).catch(function(e){dice('Pagamento non riuscito'+(e&&e.detail?': '+e.detail:'.')+' Riprova.')});
   }
 })();
+</script>
+<script>
+/* =========================================================
+   LEGALE (07/12) — Privacy, Cookie, Termini, Note legali + banner consenso.
+   >>> COMPILA QUI i dati del titolare (persona maggiorenne responsabile del sito). <<<
+   ========================================================= */
+var LEGALE={
+  titolare:'[NOME E COGNOME DEL TITOLARE]',   // es. il genitore maggiorenne intestatario di Tebex
+  citta:'[CITTÀ]',                             // solo il comune, niente indirizzo di casa
+  email:'[EMAIL DI CONTATTO]',                 // es. millenniumrp.staff@gmail.com
+  aggiornato:'7 dicembre 2026',
+  mesiConsenso:6                               // dopo quanti mesi richiedere il consenso
+};
+(function(){
+  var KC='mrp_consenso';
+  function leggi(){try{var c=JSON.parse(localStorage.getItem(KC)||'null');if(!c||!c.t)return null;if(Date.now()-c.t>LEGALE.mesiConsenso*30*864e5)return null;return c}catch(e){return null}}
+  function salva(est){var prima=leggi();try{localStorage.setItem(KC,JSON.stringify({esterni:!!est,t:Date.now()}))}catch(e){}
+    if(est)font();else if(prima&&prima.esterni)location.reload()}
+  function font(){if(document.getElementById('gfont'))return;var l=document.createElement('link');l.id='gfont';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap';document.head.appendChild(l)}
+  var B=document.getElementById('cookie'),sc=B.querySelector('.scelte'),est=document.getElementById('ckEst');
+  function apri(){var c=leggi();est.checked=!!(c&&c.esterni);B.hidden=false}
+  function chiudi(){B.hidden=true;sc.hidden=true;B.querySelector('[data-c="pers"]').textContent='Personalizza'}
+  B.addEventListener('click',function(e){var b=e.target.closest('[data-c]');if(!b)return;var c=b.dataset.c;
+    if(c==='si'){salva(true);chiudi()}else if(c==='no'){salva(false);chiudi()}
+    else if(c==='pers'){if(sc.hidden){sc.hidden=false;b.textContent='Salva scelte'}else{salva(est.checked);chiudi()}}});
+  document.getElementById('apriCookie').onclick=apri;
+  if(!leggi())B.hidden=false;
+
+  /* ---------- pagine ---------- */
+  var L=LEGALE,M='<a href="mailto:'+L.email+'">'+L.email+'</a>';
+  var tab='<nav class="l-tab" aria-label="Documenti legali"><a href="#privacy">Privacy</a><a href="#cookie-policy">Cookie</a><a href="#termini">Termini</a><a href="#note-legali">Note legali</a></nav>';
+  var P={
+'privacy':'<h1>Informativa privacy</h1><p class="agg">Ai sensi degli artt. 13-14 del Regolamento UE 2016/679 (GDPR) · aggiornata al '+L.aggiornato+'</p>'+
+'<h2>1. Titolare del trattamento</h2><p>'+L.titolare+', '+L.citta+' (Italia) — contatto: '+M+'. MillenniumRP è un progetto amatoriale, non una società.</p>'+
+'<h2>2. Quali dati trattiamo</h2><ul>'+
+'<li><b>Dati di navigazione</b>: indirizzo IP, browser, pagine richieste e orario, registrati in automatico dal servizio che ospita il sito (Vercel) e dal server di gioco.</li>'+
+'<li><b>Accesso con Discord</b> (solo se lo usi): ID, nome utente e immagine del profilo Discord, collegati al tuo nick di Minecraft.</li>'+
+'<li><b>Telegram</b> (solo se lo colleghi): ID della chat e nome utente, per inviarti le notifiche che hai scelto.</li>'+
+'<li><b>Dati di gioco</b>: nick, UUID di Minecraft, personaggio, lavoro, soldi e oggetti di gioco (valori di fantasia, senza valore reale), messaggi del forum.</li>'+
+'<li><b>Preferenze salvate nel tuo browser</b> (vedi Cookie policy).</li>'+
+'<li><b>Acquisti</b> (quando lo store sarà aperto): li gestisce Tebex; noi riceviamo solo nick, pacchetto e stato del pagamento, mai i dati della carta.</li></ul>'+
+'<h2>3. Perché e su quale base</h2><table><tr><th>Finalità</th><th>Base giuridica</th></tr>'+
+'<tr><td>Far funzionare sito, area personale, forum e server</td><td>Esecuzione del servizio che richiedi (art. 6.1.b)</td></tr>'+
+'<tr><td>Sicurezza, prevenzione abusi, applicazione del regolamento (es. ban)</td><td>Legittimo interesse (art. 6.1.f)</td></tr>'+
+'<tr><td>Caratteri Google Fonts</td><td>Consenso (art. 6.1.a), revocabile da "Preferenze cookie"</td></tr>'+
+'<tr><td>Obblighi di legge (es. dati degli acquisti)</td><td>Obbligo legale (art. 6.1.c)</td></tr></table>'+
+'<p>Non vendiamo i dati, non facciamo pubblicità e non profiliamo nessuno.</p>'+
+'<h2>4. A chi vanno i dati</h2><ul><li>Vercel Inc. (hosting del sito), host del server di gioco, Discord, Telegram, Google (solo Google Fonts con consenso), Tebex (pagamenti, come venditore autonomo).</li>'+
+'<li>Alcuni hanno sede fuori dall\'UE (es. USA, Regno Unito): il trasferimento avviene con decisione di adeguatezza (EU-US Data Privacy Framework, Regno Unito) o clausole contrattuali standard.</li>'+
+'<li>Lo staff del server vede solo i dati che servono a gestire il gioco.</li></ul>'+
+'<h2>5. Per quanto tempo</h2><ul><li>Log di navigazione: per il tempo previsto dal fornitore, di norma non oltre 30 giorni.</li><li>Account e dati di gioco: finché giochi; li cancelliamo su richiesta o dopo 24 mesi senza accessi (i dati sui ban possono restare finché il ban è attivo).</li><li>Dati degli acquisti: 10 anni se la legge lo richiede.</li></ul>'+
+'<h2>6. Minori</h2><p>In Italia per usare servizi online con i propri dati servono 14 anni; sotto i 14 anni serve il consenso di un genitore. Discord richiede almeno 13 anni. Gli acquisti nello store sono riservati ai maggiorenni o a chi ha il permesso di un genitore.</p>'+
+'<h2>7. I tuoi diritti</h2><p>Puoi chiedere accesso, correzione, cancellazione, limitazione, portabilità dei dati, opporti al trattamento e revocare il consenso (artt. 15-22 GDPR) scrivendo a '+M+'. Rispondiamo entro 30 giorni. Puoi anche fare reclamo al <a href="https://www.garanteprivacy.it" rel="noopener">Garante per la protezione dei dati personali</a>.</p>',
+'cookie-policy':'<h1>Cookie policy</h1><p class="agg">Aggiornata al '+L.aggiornato+'</p>'+
+'<p>Il sito non usa cookie di profilazione, pubblicità o statistiche. Usa solo strumenti tecnici e, se lo accetti, un contenuto esterno.</p>'+
+'<h2>Tecnici (sempre attivi, non serve consenso)</h2><table><tr><th>Nome</th><th>Tipo</th><th>A cosa serve</th><th>Durata</th></tr>'+
+'<tr><td>Cookie di sessione del login</td><td>Cookie, del sito</td><td>Tenerti dentro l\'area personale dopo l\'accesso con Discord</td><td>Fino all\'uscita o alla scadenza della sessione</td></tr>'+
+'<tr><td>mrp_consenso</td><td>Memoria del browser</td><td>Ricordare le tue scelte su questo banner</td><td>6 mesi</td></tr>'+
+'<tr><td>mrp_upd, mrp_admin</td><td>Memoria del browser</td><td>Pagina Update (solo staff)</td><td>Finché non li cancelli</td></tr></table>'+
+'<h2>Contenuti esterni (solo con consenso)</h2><table><tr><th>Servizio</th><th>Cosa fa</th><th>Privacy</th></tr>'+
+'<tr><td>Google Fonts (Google)</td><td>Scarica i caratteri del sito; Google riceve il tuo IP</td><td><a href="https://policies.google.com/privacy" rel="noopener">policies.google.com</a></td></tr></table>'+
+'<p>Senza consenso il sito usa i caratteri del tuo dispositivo e funziona lo stesso.</p>'+
+'<h2>Pagamenti</h2><p>Quando lo store sarà aperto, il pagamento si aprirà in una finestra di Tebex solo quando premi "compra": è necessario per completare l\'acquisto che hai chiesto. Vedi la <a href="https://www.tebex.io/privacy" rel="noopener">privacy di Tebex</a>.</p>'+
+'<h2>Cambiare idea</h2><p>Puoi cambiare le scelte quando vuoi con <a href="#" onclick="document.getElementById(\'apriCookie\').click();return false">Preferenze cookie</a> (anche in fondo a ogni pagina) o cancellando i dati del sito dal browser.</p>',
+'termini':'<h1>Termini d\'uso</h1><p class="agg">Aggiornati al '+L.aggiornato+'</p>'+
+'<h2>1. Il servizio</h2><p>MillenniumRP è un server Minecraft roleplay gratuito, gestito per passione. Può essere modificato, sospeso o chiuso in qualsiasi momento, anche senza preavviso.</p>'+
+'<h2>2. Account e comportamento</h2><ul><li>Serve una copia legale di Minecraft: Java Edition. Valgono anche i termini di Minecraft (EULA) e di Discord.</li><li>Sei responsabile del tuo account: non condividerlo e non usare quello di altri.</li><li>Vietati: insulti, discriminazioni, molestie, contenuti sessuali o violenti reali, dati personali di altri, cheat, exploit, pubblicità di altri server.</li><li>Lo staff può avvisare, sospendere o bannare chi viola il regolamento del server.</li></ul>'+
+'<h2>3. Gioco e soldi di gioco</h2><p>Lavori, aziende, stipendi, conti e oggetti sono finzione: non hanno valore reale, non si convertono in euro e non si vendono fuori dal gioco. Le aziende e i corpi del server (es. CMS, FBI, Amazon) sono di fantasia per il roleplay e non rappresentano enti o marchi reali.</p>'+
+'<h2>4. Store (quando sarà aperto)</h2><ul><li>Si vendono solo vantaggi estetici, mai vantaggi di gioco, come previsto dalle regole di Mojang per i server.</li><li>Il venditore è Tebex Limited, che incassa, emette la ricevuta e gestisce l\'IVA e i rimborsi secondo le sue condizioni.</li><li>I contenuti digitali vengono consegnati subito: chiedendo la consegna immediata rinunci al diritto di recesso di 14 giorni (art. 59, lett. o, Codice del Consumo). Restano i tuoi diritti se il contenuto non viene consegnato o non funziona.</li><li>Bitmit e gradi restano legati al server: se il server chiude o vieni bannato per violazioni, non sono rimborsabili, salvo quanto previsto dalla legge.</li><li>Minorenni: solo con il permesso di un genitore.</li></ul>'+
+'<h2>5. Contenuti degli utenti</h2><p>Quello che scrivi nel forum, in chat o costruisci in gioco resta tuo; ci permetti di mostrarlo sul server e sul sito. Possiamo togliere contenuti che violano queste regole.</p>'+
+'<h2>6. Responsabilità</h2><p>Il servizio è offerto "così com\'è". Per quanto permesso dalla legge, non rispondiamo di interruzioni, perdite di dati di gioco o danni indiretti. Nulla limita i diritti che la legge ti riconosce come consumatore.</p>'+
+'<h2>7. Modifiche e legge applicabile</h2><p>Possiamo aggiornare questi termini; la data in alto indica l\'ultima versione. Vale la legge italiana. Contatti: '+M+'.</p>',
+'note-legali':'<h1>Note legali</h1><p class="agg">Aggiornate al '+L.aggiornato+'</p>'+
+'<h2>Responsabile del sito</h2><p>'+L.titolare+', '+L.citta+' (Italia) — '+M+'. Sito amatoriale senza scopo di lucro; non è una testata giornalistica.</p>'+
+'<h2>Marchi</h2><p>NON È UN PRODOTTO UFFICIALE MINECRAFT. NON APPROVATO NÉ ASSOCIATO A MOJANG O MICROSOFT. Minecraft è un marchio di Mojang AB. Discord, Telegram, Google e Tebex appartengono ai rispettivi proprietari. I nomi di aziende e corpi usati nel gioco sono di fantasia e non indicano alcun legame con enti o società reali.</p>'+
+'<h2>Contenuti</h2><p>Testi, grafica, video, musica e risorse del server sono di MillenniumRP, salvo dove indicato. Non copiarli senza permesso. Per segnalare un contenuto che viola i tuoi diritti scrivi a '+M+': lo togliamo il prima possibile.</p>'
+  };
+  var W=document.getElementById('legaleWrap'),G=document.getElementById('legale');
+  function route(){
+    var k=location.hash.slice(1),on=P.hasOwnProperty(k);
+    document.body.classList.toggle('mostra-legale',on);G.hidden=!on;
+    if(on){W.innerHTML=tab+P[k];W.querySelectorAll('.l-tab a').forEach(function(a){if(a.getAttribute('href')==='#'+k)a.setAttribute('aria-current','page')});scrollTo(0,0)}
+  }
+  addEventListener('hashchange',route);route();
+})();
+
 </script>
 </body>
 </html>
