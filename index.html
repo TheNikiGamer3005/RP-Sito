@@ -718,7 +718,7 @@ const AZIENDE = [
    direttore:{nome:"",grado:"Direttore"}, vice:{nome:"",grado:"Vice Direttore"},
    cosa:"Lavori in metallo, chiavi e serrature.",
    veicoli:[], reparti:[], gradi:[]},
-  {id:"amazon", nome:"Amazon", settore:"Trasporti", colore:"#ff9900", sigla:"A",
+  {id:"zenit", nome:"Zenit Express", corto:"Zenit", settore:"Trasporti", colore:"#4b3fd1", sigla:"Z",
    direttore:{nome:"FrazyuYT",discord:"FrazyuYT",grado:"Direttore"}, vice:{nome:"QuickBed",discord:"blackoutvalido",grado:"Vice Direttore"},
    cosa:"Ordini e consegne a domicilio, dal grande capannone vicino al Magazzino.",
    veicoli:[], reparti:[], gradi:[]},
@@ -1012,7 +1012,7 @@ document.getElementById('copy').addEventListener('click',async e=>{
     casse:[{id:3,posizione:'1199 64 590',totale:840},{id:4,posizione:'1201 64 590',totale:1210}],
     movimenti:[{tipo:'STIPENDIO',importo:2400,chi:'TheNikiGamer3005',verso:'masterchiefred',data:ora-2*h},{tipo:'VERSAMENTO',importo:3200,chi:'masterchiefred',data:ora-5*h},{tipo:'PRELIEVO',importo:500,chi:'TheNikiGamer3005',data:ora-26*h},{tipo:'VERSAMENTO',importo:6150,chi:'Esempio_RP',data:ora-30*h},{tipo:'PIN',importo:0,chi:'TheNikiGamer3005',data:ora-80*h},{tipo:'INSTALLATA',importo:0,chi:'TheNikiGamer3005',data:ora-81*h}],
     dipendenti:[{nome:'TheNikiGamer3005',ruolo:'Dirigente',gestore:true,online:true,ultimoStipendio:null},{nome:'masterchiefred',ruolo:'Primario',gestore:true,online:false,ultimoStipendio:{importo:2400,data:ora-2*h}},{nome:'Esempio_RP',ruolo:'Paramedico',gestore:false,online:true,ultimoStipendio:{importo:900,data:ora-50*h}}]};
-  const DEMO_STAT={azienda:'amazon',settimane:['2026-11-09','2026-11-02'],settimana:'2026-11-09',corrente:true,
+  const DEMO_STAT={azienda:'zenit',settimane:['2026-11-09','2026-11-02'],settimana:'2026-11-09',corrente:true,
     tipi:[{id:'consegne_fatte',etichetta:'Consegne fatte'},{id:'consegne_ritardo',etichetta:'In ritardo'},{id:'consegne_fallite',etichetta:'Fallite'},{id:'scatole_preparate',etichetta:'Scatole preparate'}],
     righe:[{nome:'Esempio_RP',valori:{consegne_fatte:14,consegne_ritardo:2,scatole_preparate:3},totale:19,attuale:true},{nome:'QuickBed',valori:{scatole_preparate:41},totale:41,attuale:true},{nome:'Corriere_2',valori:{consegne_fatte:9,consegne_fallite:1},totale:10,attuale:true}],
     totali:{consegne_fatte:23,consegne_ritardo:2,consegne_fallite:1,scatole_preparate:44}};
@@ -1462,10 +1462,10 @@ b.textContent=v.muted?'🔇 Attiva audio':'🔊 Audio attivo';b.setAttribute('ar
    >>> COMPILA QUI i dati del titolare (persona maggiorenne responsabile del sito). <<<
    ========================================================= */
 var LEGALE={
-  titolare:'[Francesco Lamberti]',   // es. il genitore maggiorenne intestatario di Tebex
-  citta:'[Reggio Emilia]',                             // solo il comune, niente indirizzo di casa
-  email:'[mc.millenniumrp@gmail.com]',                 // es. millenniumrp.staff@gmail.com
-  aggiornato:'8 dicembre 2026',
+  titolare:'Francesco Lamberti',   // es. il genitore maggiorenne intestatario di Tebex
+  citta:'Reggio Emilia',                             // solo il comune, niente indirizzo di casa
+  email:'mc.millenniumrp@gmail.com',                 // es. millenniumrp.staff@gmail.com
+  aggiornato:'7 dicembre 2026',
   mesiConsenso:6                               // dopo quanti mesi richiedere il consenso
 };
 (function(){
@@ -1522,7 +1522,7 @@ var LEGALE={
 'termini':'<h1>Termini d\'uso</h1><p class="agg">Aggiornati al '+L.aggiornato+'</p>'+
 '<h2>1. Il servizio</h2><p>MillenniumRP è un server Minecraft roleplay gratuito, gestito per passione. Può essere modificato, sospeso o chiuso in qualsiasi momento, anche senza preavviso.</p>'+
 '<h2>2. Account e comportamento</h2><ul><li>Serve una copia legale di Minecraft: Java Edition. Valgono anche i termini di Minecraft (EULA) e di Discord.</li><li>Sei responsabile del tuo account: non condividerlo e non usare quello di altri.</li><li>Vietati: insulti, discriminazioni, molestie, contenuti sessuali o violenti reali, dati personali di altri, cheat, exploit, pubblicità di altri server.</li><li>Lo staff può avvisare, sospendere o bannare chi viola il regolamento del server.</li></ul>'+
-'<h2>3. Gioco e soldi di gioco</h2><p>Lavori, aziende, stipendi, conti e oggetti sono finzione: non hanno valore reale, non si convertono in euro e non si vendono fuori dal gioco. Le aziende e i corpi del server (es. CMS, FBI, Amazon) sono di fantasia per il roleplay e non rappresentano enti o marchi reali.</p>'+
+'<h2>3. Gioco e soldi di gioco</h2><p>Lavori, aziende, stipendi, conti e oggetti sono finzione: non hanno valore reale, non si convertono in euro e non si vendono fuori dal gioco. Le aziende e i corpi del server (es. CMS, FBI, Zenit Express) sono di fantasia per il roleplay e non rappresentano enti o marchi reali.</p>'+
 '<h2>4. Store (quando sarà aperto)</h2><ul><li>Si vendono solo vantaggi estetici, mai vantaggi di gioco, come previsto dalle regole di Mojang per i server.</li><li>Il venditore è Tebex Limited, che incassa, emette la ricevuta e gestisce l\'IVA e i rimborsi secondo le sue condizioni.</li><li>I contenuti digitali vengono consegnati subito: chiedendo la consegna immediata rinunci al diritto di recesso di 14 giorni (art. 59, lett. o, Codice del Consumo). Restano i tuoi diritti se il contenuto non viene consegnato o non funziona.</li><li>Bitmit e gradi restano legati al server: se il server chiude o vieni bannato per violazioni, non sono rimborsabili, salvo quanto previsto dalla legge.</li><li>Minorenni: solo con il permesso di un genitore.</li></ul>'+
 '<h2>5. Contenuti degli utenti</h2><p>Quello che scrivi nel forum, in chat o costruisci in gioco resta tuo; ci permetti di mostrarlo sul server e sul sito. Possiamo togliere contenuti che violano queste regole.</p>'+
 '<h2>6. Responsabilità</h2><p>Il servizio è offerto "così com\'è". Per quanto permesso dalla legge, non rispondiamo di interruzioni, perdite di dati di gioco o danni indiretti. Nulla limita i diritti che la legge ti riconosce come consumatore.</p>'+
