@@ -317,6 +317,19 @@ body.mostra-area > header.hero, body.mostra-area > section{display:none}
 .schede{display:inline-flex;gap:4px;margin-top:28px;padding:4px;background:var(--tile2);border:1px solid var(--line);border-radius:980px;max-width:100%;overflow-x:auto}
 .schede button{font:inherit;font-size:14px;font-weight:500;border:0;background:transparent;color:var(--fg);padding:8px 16px;border-radius:980px;cursor:pointer;white-space:nowrap}
 .schede button[aria-selected="true"]{background:var(--tile);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.az-testa{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:32px}
+.az-testa input{font:inherit;font-size:16px;padding:9px 16px;border-radius:980px;border:1px solid var(--line);background:var(--tile);color:var(--fg);min-width:0;width:260px;max-width:100%}
+.az-lista{margin-top:16px;background:var(--tile);border:1px solid var(--line);border-radius:28px;padding:8px 28px}
+.az-voce{font:inherit;color:var(--fg);background:none;border:0;border-top:1px solid var(--line);width:100%;text-align:left;cursor:pointer;display:grid;grid-template-columns:14px minmax(0,1fr) 170px 190px;gap:16px;align-items:center;padding:16px 0}
+.az-voce:first-child{border-top:0}
+.az-voce:hover .az-nome b{text-decoration:underline;text-underline-offset:3px}
+.az-voce:focus-visible,.az-torna:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:12px}
+.az-voce .dot{width:14px;height:14px;border-radius:50%}
+.az-voce em{display:block;font-style:normal;color:var(--muted);font-size:13px;margin-top:2px;overflow-wrap:anywhere}
+.az-n{font-variant-numeric:tabular-nums;text-align:right}
+.az-torna{font:inherit;font-size:15px;color:var(--fg);background:var(--tile2);border:1px solid var(--line);border-radius:980px;padding:8px 16px;margin-top:28px;cursor:pointer}
+.az-titolo{font-size:clamp(28px,4vw,40px);letter-spacing:-.03em;margin-top:18px}
+@media (max-width:820px){.az-lista{padding:4px 20px}.az-voce{grid-template-columns:14px minmax(0,1fr) minmax(0,1fr);gap:8px 12px}.az-nome{grid-column:2/-1}.az-n{text-align:left}.az-n:nth-of-type(3){grid-column:2}}
 .stat-testa{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .stat-testa select{font:inherit;font-size:14px;padding:7px 14px;border-radius:980px;border:1px solid var(--line);background:var(--tile2);color:var(--fg)}
 .stat-scroll{overflow-x:auto;margin-top:14px;border-top:1px solid var(--line)}
@@ -1005,7 +1018,7 @@ document.getElementById('copy').addEventListener('click',async e=>{
   const DEMO_PORTA={entrato:false,discordAttivo:true,telegramAttivo:true};
   const DEMO_CODICE={entrato:true,collegato:false,discord:{nome:'esempio_rp'},codice:'K7P2QX',scade:ora+10*60e3};
 
-  let poll=null,demo=false,vista='area',tab='personale',attesaTg=0;
+  let poll=null,demo=false,vista='area',tab='personale',attesaTg=0,azAperta=null,azCerca='';
   /* Telegram: il sito chiede un link al plugin, apre il bot (t.me/<bot>?start=...) e aspetta la conferma. */
   function entraTelegram(ev){
     ev.preventDefault();if(demo)return;
@@ -1019,6 +1032,13 @@ document.getElementById('copy').addEventListener('click',async e=>{
     casse:[{id:3,posizione:'1199 64 590',totale:840},{id:4,posizione:'1201 64 590',totale:1210}],
     movimenti:[{tipo:'STIPENDIO',importo:2400,chi:'TheNikiGamer3005',verso:'masterchiefred',data:ora-2*h},{tipo:'VERSAMENTO',importo:3200,chi:'masterchiefred',data:ora-5*h},{tipo:'PRELIEVO',importo:500,chi:'TheNikiGamer3005',data:ora-26*h},{tipo:'VERSAMENTO',importo:6150,chi:'Esempio_RP',data:ora-30*h},{tipo:'PIN',importo:0,chi:'TheNikiGamer3005',data:ora-80*h},{tipo:'INSTALLATA',importo:0,chi:'TheNikiGamer3005',data:ora-81*h}],
     dipendenti:[{nome:'TheNikiGamer3005',ruolo:'Dirigente',gestore:true,online:true,ultimoStipendio:null},{nome:'masterchiefred',ruolo:'Primario',gestore:true,online:false,ultimoStipendio:{importo:2400,data:ora-2*h}},{nome:'Esempio_RP',ruolo:'Paramedico',gestore:false,online:true,ultimoStipendio:{importo:900,data:ora-50*h}}]};
+  DEMO_AZ.conto=64200;DEMO_AZ.paga=true;DEMO_AZ.mezzi=['Ambulanza'];
+  DEMO_AZ.movimentiConto=[{tipo:'VENDITA',importo:320,descrizione:'Visita · Esempio_RP',data:ora-3*h},{tipo:'IVA',importo:-64,descrizione:'IVA allo Stato',data:ora-3*h}];
+  DEMO_AZ.ruoli=[{nome:'Dirigente',persone:1},{nome:'Primario',persone:1},{nome:'Vice Primario',persone:0},{nome:'Paramedico',persone:1}];
+  const DEMO_LISTA={aziende:[{id:'ospedale',nome:'Ospedale',colore:'#d60921',mia:true,dipendenti:3,inGioco:2,gestori:[{nome:'TheNikiGamer3005',ruolo:'Dirigente'}],conto:64200,cassaforte:18450},
+    {id:'fbi',nome:'FBI',colore:'#b8901c',mia:false,dipendenti:5,inGioco:1,gestori:[{nome:'Churlyy',ruolo:'Direttore'}],conto:21000,cassaforte:0},
+    {id:'municipio',nome:'Municipio',colore:'#b8860b',mia:false,dipendenti:2,inGioco:0,gestori:[],conto:900,cassaforte:0}]};
+  DEMO.aziende={tutte:true,mie:[{id:'ospedale',nome:'Ospedale',colore:'#d60921'}]};
   const DEMO_STAT={azienda:'zenit',settimane:['2026-11-09','2026-11-02'],settimana:'2026-11-09',corrente:true,
     tipi:[{id:'consegne_fatte',etichetta:'Consegne fatte'},{id:'consegne_ritardo',etichetta:'In ritardo'},{id:'consegne_fallite',etichetta:'Fallite'},{id:'scatole_preparate',etichetta:'Scatole preparate'}],
     righe:[{nome:'Esempio_RP',valori:{consegne_fatte:14,consegne_ritardo:2,scatole_preparate:3},totale:19,attuale:true},{nome:'QuickBed',valori:{scatole_preparate:41},totale:41,attuale:true},{nome:'Corriere_2',valori:{consegne_fatte:9,consegne_fallite:1},totale:10,attuale:true}],
@@ -1027,7 +1047,7 @@ document.getElementById('copy').addEventListener('click',async e=>{
   function settLabel(w){const d=new Date(w+'T12:00:00'),f=new Date(d.getTime()+6*864e5);return `${d.getDate()} ${MESI_S[d.getMonth()]} – ${f.getDate()} ${MESI_S[f.getMonth()]}`}
   function caricaStatistiche(sett){
     const box=document.getElementById('stat');if(!box)return;
-    (demo?Promise.reject():fetch(BASE+'/api/azienda/statistiche'+(sett?'?settimana='+encodeURIComponent(sett):''),{credentials:'include',cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}))
+    (demo?Promise.reject():fetch(BASE+'/api/azienda/statistiche?'+(azAperta?'id='+encodeURIComponent(azAperta)+'&':'')+(sett?'settimana='+encodeURIComponent(sett):''),{credentials:'include',cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}))
       .then(s=>statistiche(box,s)).catch(()=>{if(demo)statistiche(box,DEMO_STAT);else box.innerHTML='<h3>Statistiche della settimana</h3><div class="vuoto">Non disponibili.</div>'});
   }
   function fmtStat(id,v){if(id==='ore_timbrate'){const h=Math.floor(v/60),m=v%60;return h?`${h} h ${m?m+' min':''}`.trim():`${m} min`}return v}
@@ -1073,30 +1093,64 @@ document.getElementById('copy').addEventListener('click',async e=>{
       ${Object.keys(sc.medie||{}).length?`<div class="chips2">${Object.entries(sc.medie).map(([m,v])=>`<span>${esc(m)} · <b style="color:${VC(v)}">${fm(v)}</b></span>`).join('')}</div>`:''}
       ${voti.length||note.length?`<div class="lista">${voti.map(v=>`<div>${esc(v.materia)}<em>${TIPO_V[v.tipo]||esc(v.tipo||'')} · ${esc(v.insegnante||'')} · ${quando(v.data)}${v.nota?' · '+esc(v.nota):''}</em></div><div class="m" style="font-weight:700;font-size:18px;color:${VC(v.voto)}">${fv(v.voto)}</div>`).join('')}${note.map(n=>`<div style="color:#e0331f">Nota · ${esc(n.testo)}<em>${esc(n.insegnante||'')} · ${quando(n.data)}</em></div><div></div>`).join('')}</div>`:'<div class="vuoto">Ancora nessun voto.</div>'}</div>`;
   }
-  function caricaAzienda(){
-    const box=document.getElementById('gest');if(!box)return;
-    (demo?Promise.reject():fetch(BASE+'/api/azienda',{credentials:'include',cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}))
-      .then(a=>gestionale(box,a)).catch(()=>{if(demo)gestionale(box,DEMO_AZ);else box.innerHTML='<p class="nota" style="margin-top:28px">Gestionale non disponibile.</p>'});
+  /* Portale 1.9.0: d.aziende = {tutte, mie[]}. Con il Portale vecchio resta il gestionale della propria azienda. */
+  function accessoAz(d){
+    const l=d.giocatore?.lavoro;
+    return d.aziende||{tutte:false,mie:l?.gestore?[{id:null,nome:l.aziendaNome,colore:l.colore}]:[]};
   }
-  function gestionale(box,a){
+  function apriAziende(d){
+    const a=accessoAz(d);
+    if(!a.tutte&&a.mie.length<2){azAperta=a.mie[0]?.id||null;caricaAzienda(false)}
+    else if(azAperta)caricaAzienda(true);else caricaElenco();
+  }
+  function caricaElenco(){
+    const box=document.getElementById('gest');if(!box)return;azAperta=null;
+    (demo?Promise.resolve(DEMO_LISTA):fetch(BASE+'/api/aziende',{credentials:'include',cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}))
+      .then(x=>{if(!azAperta)elencoAziende(box,x.aziende||[])}).catch(()=>{box.innerHTML='<p class="nota" style="margin-top:28px">Elenco non disponibile.</p>'});
+  }
+  function elencoAziende(box,l){
+    box.innerHTML=`<div class="az-testa"><div class="nota">${l.length} aziende</div><label class="sr" for="azCerca">Cerca un'azienda</label><input id="azCerca" type="search" placeholder="Cerca un'azienda" value="${esc(azCerca)}"></div><div class="az-lista"></div>`;
+    const lista=box.querySelector('.az-lista'),inp=box.querySelector('#azCerca');
+    const disegna=()=>{
+      azCerca=inp.value;const q=azCerca.trim().toLowerCase();
+      const v=l.filter(a=>!q||(a.nome+' '+(a.gestori||[]).map(g=>g.nome).join(' ')).toLowerCase().includes(q));
+      lista.innerHTML=v.map(a=>`<button type="button" class="az-voce" data-id="${esc(a.id)}"><span class="dot" style="background:${esc(a.colore||'#8e8e93')}"></span>
+        <span class="az-nome"><b>${pulito(a.nome)}</b>${a.mia?' <span class="pill ok" style="padding:1px 7px"><i></i>la tua</span>':''}<em>${(a.gestori||[]).length?a.gestori.map(g=>`${esc(g.nome||'?')} · ${pulito(g.ruolo)}`).join(', '):'Senza direttore'}</em></span>
+        <span class="az-n"><b>${a.dipendenti}</b><em>${a.dipendenti===1?'dipendente':'dipendenti'}${a.inGioco?' · '+a.inGioco+' in gioco':''}</em></span>
+        <span class="az-n"><b>${EUR.format(a.conto||0)}</b><em>${a.cassaforte?'+ '+EUR.format(a.cassaforte)+' in cassaforte':'sul conto'}</em></span></button>`).join('')||'<p class="nota" style="padding:20px 0">Nessuna azienda con questo nome.</p>';
+      lista.querySelectorAll('.az-voce').forEach(b=>b.onclick=()=>{azAperta=b.dataset.id;box.innerHTML='<p class="nota" style="margin-top:28px">Caricamento…</p>';caricaAzienda(true)});
+    };
+    inp.addEventListener('input',disegna);disegna();
+  }
+  function caricaAzienda(indietro){
+    const box=document.getElementById('gest');if(!box)return;
+    const id=azAperta,finto=()=>{const v=DEMO_LISTA.aziende.find(x=>x.id===id);return !v||v.id==='ospedale'?DEMO_AZ:{...DEMO_AZ,...v,azienda:v.id,paga:false,totale:v.cassaforte,cassaforti:[],casse:[],movimenti:[],movimentiConto:[],mezzi:[],ruoli:[],dipendenti:[]}};
+    const torna=()=>{if(!indietro)return;const b=document.createElement('button');b.type='button';b.className='az-torna';b.textContent='‹ Tutte le aziende';b.onclick=caricaElenco;box.prepend(b)};
+    (demo?Promise.resolve(finto()):fetch(BASE+'/api/azienda'+(id?'?id='+encodeURIComponent(id):''),{credentials:'include',cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}))
+      .then(a=>{if(azAperta!==id)return;gestionale(box,a,indietro);torna()}).catch(()=>{if(azAperta!==id)return;box.innerHTML='<p class="nota" style="margin-top:28px">Gestionale non disponibile.</p>';torna()});
+  }
+  function gestionale(box,a,indietro){
+    const paga=a.paga!==false;
     const tg=t=>Object.entries(t||{}).sort((x,y)=>y[0]-x[0]).map(([k,n])=>`<span>${EUR.format(+k)} × ${n}</span>`).join('');
     const totCasse=(a.casse||[]).reduce((s,c)=>s+c.totale,0);
     const cf=`<div class="acard w4" style="background:linear-gradient(160deg,color-mix(in srgb,${esc(a.colore||'#888')} 12%,var(--tile)),var(--tile) 70%)"><h3>In cassaforte</h3><div class="grande">${EUR.format(a.totale||0)}</div><div class="nota">${(a.cassaforti||[]).length} ${(a.cassaforti||[]).length===1?'cassaforte':'cassaforti'} · gli stipendi escono da qui</div>
       ${(a.cassaforti||[]).map(c=>`<div class="riga"><b>Cassaforte · ${esc(c.posizione)}</b><span>${EUR.format(c.totale)}${c.inUso?' · <span class="pill arancio"><i></i>aperta</span>':''}${c.pin?'':' · senza PIN'}</span></div><div class="chips2">${tg(c.tagli)}</div>`).join('')||'<div class="vuoto">Nessuna cassaforte. La consegna lo staff.</div>'}</div>`;
+    const conto=a.conto==null?'':`<div class="acard w3"><h3>Conto aziendale</h3><div class="medio">${EUR.format(a.conto)}</div>${(a.movimentiConto||[]).length?`<div class="lista">${a.movimentiConto.map(m=>`<div>${esc(m.descrizione||TIPI[m.tipo]||m.tipo)}<em>${esc(TIPI[m.tipo]||m.tipo)} · ${quando(m.data)}</em></div><div class="${m.importo>=0?'p':'m'}">${m.importo>=0?'+ ':'− '}${EUR.format(Math.abs(m.importo))}</div>`).join('')}</div>`:'<div class="vuoto">Nessun movimento sul conto.</div>'}</div>`;
+    const ruoli=a.ruoli?`<div class="acard w3"><h3>Ruoli</h3><div class="medio">${a.ruoli.length}</div>${a.ruoli.map(r=>`<div class="riga"${r.persone?'':' style="color:var(--muted)"'}><span>${pulito(r.nome)}</span><b>${r.persone||'–'}</b></div>`).join('')}${(a.mezzi||[]).length?`<h3 style="margin-top:22px">Mezzi aziendali</h3><div class="chips2">${a.mezzi.map(m=>`<span>${pulito(m)}</span>`).join('')}</div>`:''}</div>`:'';
     const casse=`<div class="acard w2"><h3>Casse del negozio</h3><div class="medio">${EUR.format(totCasse)}</div><div class="nota">Contanti da portare in cassaforte</div>${(a.casse||[]).map(c=>`<div class="riga"><span>Cassa ${esc(c.id)} · ${esc(c.posizione)}</span><b>${EUR.format(c.totale)}</b></div>`).join('')||'<div class="vuoto">Nessuna cassa.</div>'}</div>`;
-    const mov=`<div class="acard w3"><h3>Movimenti</h3>${(a.movimenti||[]).length?`<div class="lista">${a.movimenti.map(m=>{const[t,c]=MOV_AZ[m.tipo]||[m.tipo,''];return `<div>${t}${m.verso?' a '+esc(m.verso):''}<em>${esc(m.chi||'')} · ${quando(m.data)}</em></div><div class="${c}">${m.importo?(c==='p'?'+ ':c==='m'?'− ':'')+EUR.format(m.importo):''}</div>`}).join('')}</div>`:'<div class="vuoto">Nessun movimento.</div>'}</div>`;
-    const dip=`<div class="acard w3"><h3>Dipendenti</h3><div class="medio">${(a.dipendenti||[]).length}</div>${(a.dipendenti||[]).map((p,i)=>`<div class="dip"><div><b>${esc(p.nome||'?')}</b> <span class="pill ${p.online?'ok':'off'}" style="padding:1px 7px"><i></i>${p.online?'in gioco':'fuori'}</span><em>${pulito(p.ruolo)}${p.ultimoStipendio?' · ultimo '+EUR.format(p.ultimoStipendio.importo)+' '+quando(p.ultimoStipendio.data):''}</em></div><form class="paga" data-nick="${esc(p.nome||'')}"><label class="sr" for="imp${i}">Importo per ${esc(p.nome||'')}</label><input id="imp${i}" type="number" min="1" step="1" placeholder="€" inputmode="numeric" required><button type="submit">Paga</button></form></div>`).join('')}<p class="nota" id="esitoPaga" role="status" style="margin-top:10px"></p></div>`;
+    const mov=`<div class="acard w3"><h3>Movimenti delle cassaforti</h3>${(a.movimenti||[]).length?`<div class="lista">${a.movimenti.map(m=>{const[t,c]=MOV_AZ[m.tipo]||[m.tipo,''];return `<div>${t}${m.verso?' a '+esc(m.verso):''}<em>${esc(m.chi||'')} · ${quando(m.data)}</em></div><div class="${c}">${m.importo?(c==='p'?'+ ':c==='m'?'− ':'')+EUR.format(m.importo):''}</div>`}).join('')}</div>`:'<div class="vuoto">Nessun movimento.</div>'}</div>`;
+    const dip=`<div class="acard w3"><h3>Dipendenti</h3><div class="medio">${(a.dipendenti||[]).length}</div>${(a.dipendenti||[]).map((p,i)=>`<div class="dip"><div><b>${esc(p.nome||'?')}</b> <span class="pill ${p.online?'ok':'off'}" style="padding:1px 7px"><i></i>${p.online?'in gioco':'fuori'}</span><em>${pulito(p.ruolo)}${p.ultimoStipendio?' · ultimo '+EUR.format(p.ultimoStipendio.importo)+' '+quando(p.ultimoStipendio.data):''}</em></div>${paga?`<form class="paga" data-nick="${esc(p.nome||'')}"><label class="sr" for="imp${i}">Importo per ${esc(p.nome||'')}</label><input id="imp${i}" type="number" min="1" step="1" placeholder="€" inputmode="numeric" required><button type="submit">Paga</button></form>`:''}</div>`).join('')}<p class="nota" id="esitoPaga" role="status" style="margin-top:10px"></p></div>`;
     const st='<div class="acard w6" id="stat"><h3>Statistiche della settimana</h3><div class="vuoto">Caricamento…</div></div>';
     const reg=a.registro?'<div class="acard w6" id="reg"></div>':'';
-    box.innerHTML=`<div class="agrid">${cf}${casse}${mov}${dip}${reg}${st}</div>`;
+    box.innerHTML=`${indietro?`<h2 class="az-titolo">${pulito(a.nome)}</h2>${paga?'':'<p class="nota">Sola lettura: gli stipendi li paga chi dirige l\'azienda.</p>'}`:''}<div class="agrid">${cf}${casse}${dip}${ruoli}${conto}${mov}${reg}${st}</div>`;
     if(a.registro)registroScuola(box.querySelector('#reg'),a.registro);
     caricaStatistiche();
     box.querySelectorAll('form.paga').forEach(f=>f.addEventListener('submit',ev=>{ev.preventDefault();
       const imp=f.querySelector('input').value,out=document.getElementById('esitoPaga');
       if(demo){out.textContent=`Anteprima: sul server ${f.dataset.nick} riceverebbe ${EUR.format(+imp||0)} dalla cassaforte.`;return}
       f.querySelector('button').disabled=true;
-      fetch(BASE+'/api/azienda/stipendio',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({nick:f.dataset.nick,importo:+imp})})
-        .then(r=>r.json()).then(r=>{out.textContent=r.messaggio;out.style.color=r.ok?'#1f9d55':'#e0331f';if(r.ok)setTimeout(caricaAzienda,600)})
+      fetch(BASE+'/api/azienda/stipendio',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({azienda:a.azienda,nick:f.dataset.nick,importo:+imp})})
+        .then(r=>r.json()).then(r=>{out.textContent=r.messaggio;out.style.color=r.ok?'#1f9d55':'#e0331f';if(r.ok)setTimeout(()=>caricaAzienda(indietro),600)})
         .catch(()=>{out.textContent='Pagamento non riuscito.'}).finally(()=>{f.querySelector('button').disabled=false});
     }));
   }
@@ -1132,8 +1186,8 @@ document.getElementById('copy').addEventListener('click',async e=>{
     if(!demo)W.querySelectorAll('a[data-tg]').forEach(a=>a.addEventListener('click',entraTelegram));
     const aspettaTg=attesaTg>Date.now()&&(!d.entrato||(d.collegato&&!d.telegram?.collegato));
     if(!aspettaTg)attesaTg=0;
-    W.querySelectorAll('.schede button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;mostra(d)});
-    if(tab==='azienda')caricaAzienda();
+    W.querySelectorAll('.schede button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;azAperta=null;mostra(d)});
+    if(document.getElementById('gest'))apriAziende(d);
     if(d.entrato&&!d.collegato){const sc=document.getElementById('scade');const t=()=>{const s=Math.max(0,Math.round((d.scade-Date.now())/1000));sc.textContent=s?`Il codice scade tra ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`:'Codice scaduto';};t();
       poll=setInterval(()=>{t();if(!demo&&Date.now()%5000<1000)carica()},1000);}
     else if(aspettaTg&&!demo)poll=setInterval(carica,2500);
@@ -1179,8 +1233,9 @@ document.getElementById('copy').addEventListener('click',async e=>{
     const giorno=ms=>ms?new Date(ms).toLocaleDateString('it-IT',{day:'numeric',month:'long',year:'numeric'}):'—';
     const ore=st.minutiGiocati!=null?Math.floor(st.minutiGiocati/60):null;
     const stat=`<div class="acard w3"><h3>In città</h3><div class="medio">${ore!=null?ore+(ore===1?' ora':' ore')+' giocate':'Cittadino'}</div><div class="kv"><span>Cittadino dal</span><b>${giorno(st.primoAccesso)}</b><span>Ultimo accesso</span><b>${g.online?'adesso':giorno(st.ultimoAccesso)}</b>${st.kmPiedi!=null?`<span>A piedi</span><b>${st.kmPiedi.toLocaleString('it-IT')} km</b>`:''}${st.morti!=null?`<span>Morti</span><b>${st.morti}</b>`:''}</div></div>`;
-    const schede=l?.gestore?`<div class="schede" role="tablist"><button type="button" data-t="personale" aria-selected="${tab==='personale'}">La mia area</button><button type="button" data-t="azienda" aria-selected="${tab==='azienda'}">Gestionale · ${pulito(l.aziendaNome)}</button></div>`:'';
-    if(l?.gestore&&tab==='azienda')return head+schede+'<div id="gest"><p class="nota" style="margin-top:28px">Caricamento…</p></div>';
+    const az=accessoAz(d),haAz=az.tutte||az.mie.length>0;
+    const schede=haAz?`<div class="schede" role="tablist"><button type="button" data-t="personale" aria-selected="${tab==='personale'}">La mia area</button><button type="button" data-t="azienda" aria-selected="${tab==='azienda'}">${az.tutte||az.mie.length>1?'Aziende':'Gestionale · '+pulito(az.mie[0].nome)}</button></div>`:'';
+    if(haAz&&tab==='azienda')return head+schede+'<div id="gest"><p class="nota" style="margin-top:28px">Caricamento…</p></div>';
     return head+schede+`<div class="agrid">${conto}${lavoro}${veic}${fasc}${casa}${telefono}${salute}${animali}${stat}${schedaScuola(g.scuola)}${org}</div>`;
   }
   route();
