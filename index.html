@@ -412,6 +412,7 @@ nav.scroll{box-shadow:0 1px 0 var(--line),0 10px 30px -20px rgba(0,0,0,.35)}
 .f-campi2{display:grid;gap:8px}
 .f-form input,.f-form textarea,.f-form select,.f-dec input{font:inherit;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--tile2);color:inherit}
 .f-form button,.f-voto,.f-dec button{font:inherit;border:0;border-radius:980px;padding:8px 18px;background:var(--accent);color:#fff;cursor:pointer;justify-self:start}
+.f-risp{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}.f-risp h4{margin:0 0 10px;font-size:14px}.f-riga{padding:10px 14px;border-radius:14px;background:var(--tile2);margin-bottom:8px;font-size:14.5px}.f-riga p{margin:4px 0 0;white-space:pre-line;overflow-wrap:anywhere}.f-chi{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}.f-chi b{color:var(--ink,inherit)}.f-chi em{font-style:normal;background:var(--accent);color:#fff;border-radius:980px;padding:1px 8px}.f-chi button{margin-left:auto;font:inherit;border:0;background:none;color:var(--muted);text-decoration:underline;cursor:pointer}.f-nota{font-size:14px;color:var(--muted)}.f-form.f-scrivi{margin:12px 0 0;padding:0;border:0;background:none}
 .f-voto{margin-top:12px}.f-dec{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}.f-dec input{flex:1;min-width:180px}
 </style>
 <style id="upd-css">
@@ -976,6 +977,8 @@ document.getElementById('copy').addEventListener('click',async e=>{
    ========================================================= */
 (function(){
   const AREA=document.getElementById('area'),W=document.getElementById('areaWrap');
+  /* Sul dominio pubblico i dati e il login stanno su api.millenniumrp.it (come forum e update), altrove sullo stesso indirizzo. */
+  const BASE=/^(www\.)?millenniumrp\.it$/.test(location.hostname)?'https://api.millenniumrp.it':'';
   const esc=t=>String(t??'').replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
   const pulito=t=>esc(String(t??'').replace(/<[^>]*>/g,'').replace(/[&§][0-9a-fk-or]/gi,''));
   const EUR=new Intl.NumberFormat('it-IT',{style:'currency',currency:'EUR'});
@@ -1007,7 +1010,7 @@ document.getElementById('copy').addEventListener('click',async e=>{
   function entraTelegram(ev){
     ev.preventDefault();if(demo)return;
     const win=window.open('','_blank');
-    fetch('/auth/telegram',{credentials:'same-origin',cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()})
+    fetch(BASE+'/auth/telegram',{credentials:'include',cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()})
       .then(r=>{attesaTg=Date.now()+10*60e3;if(win)win.location=r.link;else location.href=r.link;carica()})
       .catch(()=>{if(win)win.close();alert('Telegram non disponibile al momento.')});
   }
@@ -1024,7 +1027,7 @@ document.getElementById('copy').addEventListener('click',async e=>{
   function settLabel(w){const d=new Date(w+'T12:00:00'),f=new Date(d.getTime()+6*864e5);return `${d.getDate()} ${MESI_S[d.getMonth()]} – ${f.getDate()} ${MESI_S[f.getMonth()]}`}
   function caricaStatistiche(sett){
     const box=document.getElementById('stat');if(!box)return;
-    (demo?Promise.reject():fetch('/api/azienda/statistiche'+(sett?'?settimana='+encodeURIComponent(sett):''),{credentials:'same-origin',cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}))
+    (demo?Promise.reject():fetch(BASE+'/api/azienda/statistiche'+(sett?'?settimana='+encodeURIComponent(sett):''),{credentials:'include',cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}))
       .then(s=>statistiche(box,s)).catch(()=>{if(demo)statistiche(box,DEMO_STAT);else box.innerHTML='<h3>Statistiche della settimana</h3><div class="vuoto">Non disponibili.</div>'});
   }
   function fmtStat(id,v){if(id==='ore_timbrate'){const h=Math.floor(v/60),m=v%60;return h?`${h} h ${m?m+' min':''}`.trim():`${m} min`}return v}
@@ -1072,7 +1075,7 @@ document.getElementById('copy').addEventListener('click',async e=>{
   }
   function caricaAzienda(){
     const box=document.getElementById('gest');if(!box)return;
-    (demo?Promise.reject():fetch('/api/azienda',{credentials:'same-origin',cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}))
+    (demo?Promise.reject():fetch(BASE+'/api/azienda',{credentials:'include',cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}))
       .then(a=>gestionale(box,a)).catch(()=>{if(demo)gestionale(box,DEMO_AZ);else box.innerHTML='<p class="nota" style="margin-top:28px">Gestionale non disponibile.</p>'});
   }
   function gestionale(box,a){
@@ -1092,7 +1095,7 @@ document.getElementById('copy').addEventListener('click',async e=>{
       const imp=f.querySelector('input').value,out=document.getElementById('esitoPaga');
       if(demo){out.textContent=`Anteprima: sul server ${f.dataset.nick} riceverebbe ${EUR.format(+imp||0)} dalla cassaforte.`;return}
       f.querySelector('button').disabled=true;
-      fetch('/api/azienda/stipendio',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({nick:f.dataset.nick,importo:+imp})})
+      fetch(BASE+'/api/azienda/stipendio',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({nick:f.dataset.nick,importo:+imp})})
         .then(r=>r.json()).then(r=>{out.textContent=r.messaggio;out.style.color=r.ok?'#1f9d55':'#e0331f';if(r.ok)setTimeout(caricaAzienda,600)})
         .catch(()=>{out.textContent='Pagamento non riuscito.'}).finally(()=>{f.querySelector('button').disabled=false});
     }));
@@ -1100,7 +1103,7 @@ document.getElementById('copy').addEventListener('click',async e=>{
   function route(){const on=location.hash.startsWith('#area');document.body.classList.toggle('mostra-area',on);AREA.hidden=!on;if(on){scrollTo(0,0);carica()}else clearInterval(poll)}
   addEventListener('hashchange',route);
   function carica(){
-    fetch('/api/me',{credentials:'same-origin',cache:'no-store'})
+    fetch(BASE+'/api/me',{credentials:'include',cache:'no-store'})
       .then(r=>{if(!r.ok||!(r.headers.get('content-type')||'').includes('json'))throw 0;return r.json()})
       .then(d=>{demo=false;mostra(d)})
       .catch(()=>{demo=true;mostra(vista==='porta'?DEMO_PORTA:vista==='codice'?DEMO_CODICE:DEMO)});
@@ -1112,7 +1115,7 @@ document.getElementById('copy').addEventListener('click',async e=>{
     if(!d.entrato){
       html+=`<div class="porta"><p class="eyebrow" style="margin:0">Area personale</p><h2>Il tuo cittadino,<br>in un posto solo.</h2>
         <p>Conto, movimenti, lavoro, veicoli e fascicolo. Entra con Discord o con Telegram.</p>
-        ${d.discordAttivo?`<a class="btn-discord" href="/auth/login">${DISCORD_SVG}Entra con Discord</a>`:''}${d.telegramAttivo?`<a class="btn-discord btn-telegram" href="/auth/telegram" data-tg>${TELEGRAM_SVG}Entra con Telegram</a>`:''}
+        ${d.discordAttivo?`<a class="btn-discord" href="${BASE}/auth/login">${DISCORD_SVG}Entra con Discord</a>`:''}${d.telegramAttivo?`<a class="btn-discord btn-telegram" href="${BASE}/auth/telegram" data-tg>${TELEGRAM_SVG}Entra con Telegram</a>`:''}
         ${!d.discordAttivo&&!d.telegramAttivo?'<p class="alt">Il login non è ancora attivo.</p>':''}
         ${attesaTg>Date.now()?'<div class="attesa"><i></i>In attesa della conferma su Telegram</div>':''}
         <p class="alt">Sei in gioco? Scrivi <code>/sito</code> e apri il link.</p></div>`;
@@ -1121,10 +1124,10 @@ document.getElementById('copy').addEventListener('click',async e=>{
         <p>Entra nel server e scrivi in chat:</p>
         <div class="codice">${esc(d.codice)}</div><p><code>/collega ${esc(d.codice)}</code></p>
         <p class="scade" id="scade"></p><div class="attesa"><i></i>In attesa del collegamento</div>
-        <p class="alt"><a href="/auth/esci">Usa un altro account</a></p></div>`;
+        <p class="alt"><a href="${BASE}/auth/esci">Usa un altro account</a></p></div>`;
     } else html+=dashboard(d);
     W.innerHTML=html;
-    if(demo)W.querySelectorAll('a[href^="/auth/"]').forEach(a=>{a.setAttribute('href','#area');a.addEventListener('click',e=>{e.preventDefault();if(!a.dataset.n){a.dataset.n=1;a.insertAdjacentHTML('afterend','<p class="alt">Il login funziona solo sul sito del server.</p>')}})});
+    if(demo)W.querySelectorAll('a[href*="/auth/"]').forEach(a=>{a.setAttribute('href','#area');a.addEventListener('click',e=>{e.preventDefault();if(!a.dataset.n){a.dataset.n=1;a.insertAdjacentHTML('afterend','<p class="alt">Il login funziona solo sul sito del server.</p>')}})});
     W.querySelectorAll('.demo button').forEach(b=>b.onclick=()=>{vista=b.dataset.v;carica()});
     if(!demo)W.querySelectorAll('a[data-tg]').forEach(a=>a.addEventListener('click',entraTelegram));
     const aspettaTg=attesaTg>Date.now()&&(!d.entrato||(d.collegato&&!d.telegram?.collegato));
@@ -1146,7 +1149,7 @@ document.getElementById('copy').addEventListener('click',async e=>{
     const head=`<div class="area-head"><div class="av-big" style="background:${esc(l?.colore||'var(--accent)')}">${av}</div>
       <div><h1>${esc(g.nome||'Cittadino')}</h1><div class="sub">${d.discord?`<span class="dc">@${esc(d.discord.nome)}</span>`:''}${d.telegram?.collegato?`<span class="dc" title="Telegram${d.telegram.notifiche?' · notifiche accese':''}">✈ @${esc(d.telegram.nome)}</span>`:''}
       <span class="pill ${g.online?'ok':'off'}"><i></i>${g.online?'In gioco':'Non in gioco'}</span>${stato}</div></div>
-      <a class="esci" href="/auth/esci">Esci</a>${d.telegram?.collegato?'':d.telegramAttivo?`<a class="tg" href="/auth/telegram" data-tg>${attesaTg>Date.now()?'In attesa di Telegram…':'Collega Telegram'}</a>`:''}</div>`;
+      <a class="esci" href="${BASE}/auth/esci">Esci</a>${d.telegram?.collegato?'':d.telegramAttivo?`<a class="tg" href="${BASE}/auth/telegram" data-tg>${attesaTg>Date.now()?'In attesa di Telegram…':'Collega Telegram'}</a>`:''}</div>`;
     const conto=`<div class="acard w4"><h3>Conto</h3>${c?`<div class="grande">${EUR.format(c.saldo)}</div><div class="nota">Saldo disponibile</div>${(c.carte||[]).length?`<div class="chips2">${c.carte.map(k=>`<span>Carta •••• ${esc(k.ultime)} · ${k.attiva?'attiva':'bloccata'}</span>`).join('')}</div>`:''}
       ${c.movimenti?.length?`<div class="lista">${c.movimenti.map(m=>`<div>${esc(m.descrizione||TIPI[m.tipo]||m.tipo)}<em>${esc(TIPI[m.tipo]||m.tipo)} · ${quando(m.data)}</em></div><div class="${m.importo>=0?'p':'m'}">${m.importo>=0?'+ ':'− '}${EUR.format(Math.abs(m.importo))}</div>`).join('')}</div>`:'<div class="vuoto">Nessun movimento.</div>'}`
       :'<div class="vuoto">Nessun conto aperto.</div>'}</div>`;
@@ -1266,10 +1269,10 @@ document.getElementById('copy').addEventListener('click',async e=>{
   function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
   function nomeCat(id){for(var i=0;i<CAT.length;i++)if(CAT[i].id==id)return CAT[i].nome;return id}
 
-  var API=window.MRP_API='https://api.millenniumrp.it',live=false,me=null,POSTL=[],apriForm=false;
+  var API=window.MRP_API='https://api.millenniumrp.it',live=false,me=null,POSTL=[],apriForm=false,aperti={},bozze={};
   function dati(){return live?POSTL:POST}
   function apiPost(p,d){return fetch(API+p,{method:'POST',credentials:'include',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(d)}).then(function(r){return r.json()})}
-  function mappa(x){return {id:x.id,c:x.cat,t:x.titolo,a:x.autore,d:new Date(x.creato).toLocaleString('it-IT',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}),s:x.stato,r:0,voti:x.voti,votato:x.votato,testo:x.testo,campi:x.campi,staff:x.staff?(x.staffNome?x.staffNome+': ':'')+x.staff:null}}
+  function mappa(x){return {id:x.id,c:x.cat,t:x.titolo,a:x.autore,d:new Date(x.creato).toLocaleString('it-IT',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}),s:x.stato,r:(x.risposte||[]).length,risp:x.risposte||null,puo:!!x.puoRispondere,voti:x.voti,votato:x.votato,testo:x.testo,campi:x.campi,staff:x.staff?(x.staffNome?x.staffNome+': ':'')+x.staff:null}}
   function caricaLive(){
     fetch(API+'/api/me',{credentials:'include',cache:'no-store'}).then(function(r){return r.json()}).catch(function(){return null}).then(function(m){me=m;
       return fetch(API+'/api/forum/post',{credentials:'include',cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){if(j&&j.ok){live=true;POSTL=j.posts.map(mappa);if(!F.hidden)disegna()}}).catch(function(){})});
@@ -1293,6 +1296,23 @@ document.getElementById('copy').addEventListener('click',async e=>{
       apiPost('/api/forum/post',{cat:sel.value,titolo:tit.value,testo:txt.value,campi:ins.filter(function(x){return x[1].value.trim()}).map(function(x){return x[0]+'|'+x[1].value.trim().replace(/[\n|]/g,' ')}).join('\n')})
       .then(function(j){inv.disabled=false;if(j.ok){apriForm=false;caricaLive()}else msg.textContent=j.errore||'Errore'}).catch(function(){inv.disabled=false;msg.textContent='Server non raggiungibile'})};
     [sel,tit,txt,box,inv,msg].forEach(function(e){f.appendChild(e)});return f}
+  function quando(ms){return new Date(ms).toLocaleString('it-IT',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}
+  function risposte(co,p){
+    if(!p.risp)return;
+    var z=el('div','f-risp');z.appendChild(el('h4',null,p.risp.length?'Risposte ('+p.risp.length+')':'Nessuna risposta'));
+    p.risp.forEach(function(x){
+      var r=el('div','f-riga'),t=el('div','f-chi');t.appendChild(el('b',null,x.autore));if(x.staff)t.appendChild(el('em',null,'Staff'));t.appendChild(el('span',null,quando(x.creato)));
+      if(me&&me.staff){var k=el('button',null,'Elimina');k.type='button';k.onclick=function(){if(!k.dataset.ok){k.dataset.ok=1;k.textContent='Sicuro?';return}k.disabled=true;apiPost('/api/forum/risposta/elimina',{id:x.id}).then(caricaLive).catch(function(){k.disabled=false})};t.appendChild(k)}
+      r.appendChild(t);r.appendChild(el('p',null,x.testo));z.appendChild(r)});
+    if(!me||!me.entrato){var e=el('p','f-nota');var a=el('a',null,'Entra con Discord');a.href=API+'/auth/login';e.appendChild(a);e.appendChild(document.createTextNode(' per rispondere.'));z.appendChild(e)}
+    else if(!me.collegato)z.appendChild(el('p','f-nota','Per rispondere collega il gioco: scrivi /collega '+(me.codice||'')+' in gioco.'));
+    else if(!p.puo)z.appendChild(el('p','f-nota','In questa sezione rispondono solo l\'autore e lo staff.'));
+    else{
+      var f=el('div','f-form f-scrivi'),x=el('textarea'),i=el('button',null,'Rispondi'),m=el('small');x.placeholder='Scrivi una risposta';x.setAttribute('aria-label','Scrivi una risposta');x.maxLength=1000;x.rows=3;x.value=bozze[p.id]||'';x.oninput=function(){bozze[p.id]=x.value};i.type='button';
+      i.onclick=function(){i.disabled=true;m.textContent='';
+        apiPost('/api/forum/rispondi',{id:p.id,testo:x.value}).then(function(j){i.disabled=false;if(j.ok){delete bozze[p.id];caricaLive()}else m.textContent=j.errore||'Errore'}).catch(function(){i.disabled=false;m.textContent='Server non raggiungibile'})};
+      [x,i,m].forEach(function(e){f.appendChild(e)});z.appendChild(f)}
+    co.appendChild(z)}
   function appr(id){return !!(CAT.filter(function(c){return c.id==id})[0]||{}).appr}
   function azioni(co,p){
     if(me&&me.collegato&&!appr(p.c)){var v=el('button','f-voto',(p.votato?'Togli il voto':'Vota')+' ▲');v.type='button';v.onclick=function(){apiPost('/api/forum/voto',{id:p.id}).then(caricaLive)};co.appendChild(v)}
@@ -1325,16 +1345,16 @@ document.getElementById('copy').addEventListener('click',async e=>{
     if(live&&apriForm)lista.appendChild(modulo());
     if(!pp.length)lista.appendChild(el('div','f-vuoto','Ancora nessun post qui.'));
     pp.forEach(function(p){
-      var d=el('details','f-post'),sm=el('summary');
+      var d=el('details','f-post'),sm=el('summary');if(live){d.open=!!aperti[p.id];d.ontoggle=function(){aperti[p.id]=d.open}}
       sm.appendChild(el('span','f-stato '+p.s,STATI[p.s]));
       sm.appendChild(el('span','t',p.t));
-      sm.appendChild(el('span','n',live?(p.voti?'▲ '+p.voti:''):(p.voti?'▲ '+p.voti+' · ':'')+p.r+(p.r==1?' risposta':' risposte')));
+      sm.appendChild(el('span','n',live&&!p.risp?(p.voti?'▲ '+p.voti:''):(p.voti?'▲ '+p.voti+' · ':'')+p.r+(p.r==1?' risposta':' risposte')));
       sm.appendChild(el('span','m',nomeCat(p.c)+' · '+p.a+' · '+p.d));
       d.appendChild(sm);
       var co=el('div','f-corpo');co.appendChild(el('p',null,p.testo));
       if(p.campi){var dl=el('dl','f-campi');p.campi.forEach(function(k){dl.appendChild(el('dt',null,k[0]));dl.appendChild(el('dd',null,k[1]))});co.appendChild(dl)}
       if(p.staff){var st=el('div','f-staff');st.appendChild(el('b',null,'Staff'));st.appendChild(document.createTextNode(p.staff));co.appendChild(st)}
-      if(live)azioni(co,p);d.appendChild(co);lista.appendChild(d);
+      if(live){azioni(co,p);risposte(co,p)}d.appendChild(co);lista.appendChild(d);
     });
     W.appendChild(lista);
   }
