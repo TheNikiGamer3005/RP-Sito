@@ -466,6 +466,41 @@ body.mostra-update > header.hero, body.mostra-update > section{display:none}
 .u-tag.nuovo{background:#30d158}.u-tag.fix{background:#f5c400;color:#111}.u-tag.avviso{background:#ff6961}
 .u-del{margin-left:auto;font:inherit;font-size:12px;border:0;background:none;color:var(--muted);cursor:pointer}
 </style>
+<style id="giu-css">
+body.mostra-giustizia > header.hero, body.mostra-giustizia > section{display:none}
+#giustizia section{padding-block:26px}
+#giustizia{padding-block:56px 110px;min-height:70vh}
+#giustizia .g-testa{text-align:center;margin-bottom:34px}
+#giustizia .g-testa .big{font-size:clamp(40px,7vw,76px)}
+.g-griglia{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.g-box{grid-column:span 6;min-width:0;background:var(--tile);border:1px solid var(--line);border-radius:24px;padding:26px 28px}
+.g-box.meta{grid-column:span 3}
+.g-box>h3{font-size:15px;font-weight:600;letter-spacing:-.01em;color:var(--muted);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.g-num{font-size:clamp(34px,5.4vw,54px);font-weight:700;letter-spacing:-.04em;line-height:1.1;margin-top:8px;overflow-wrap:anywhere}
+.g-sotto{color:var(--muted);font-size:15px;margin-top:6px}
+.g-su{color:#1a7f37}.g-giu{color:#c9252d}
+:root[data-theme="dark"] .g-su{color:#4cd471}:root[data-theme="dark"] .g-giu{color:#ff7b72}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .g-su{color:#4cd471}:root:not([data-theme="light"]) .g-giu{color:#ff7b72}}
+.g-stato{font-size:12px;font-weight:600;border-radius:980px;padding:3px 10px;background:var(--tile2);color:var(--fg);border:1px solid var(--line)}
+.g-stato.allerta{background:#b3261e;border-color:#b3261e;color:#fff}
+.g-graf{position:relative;margin-top:20px}
+.g-graf svg{display:block;width:100%;height:220px;overflow:visible;touch-action:pan-y}
+.g-graf .sc{position:absolute;right:0;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;background:var(--tile);padding-left:6px;transform:translateY(-50%)}
+.g-graf .tempi{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:8px}
+.g-graf .leg{position:absolute;top:-10px;transform:translateX(-50%);background:var(--fg);color:var(--bg);font-size:12.5px;font-weight:600;border-radius:8px;padding:4px 9px;pointer-events:none;white-space:nowrap;font-variant-numeric:tabular-nums}
+.g-righe{margin:14px 0 0}
+.g-righe>div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--line)}
+.g-righe>div:first-child{border-top:0}
+.g-righe dt{color:var(--muted)}
+.g-righe dd{margin:0;font-weight:600;text-align:right;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.g-legge{border-top:1px solid var(--line)}
+.g-legge:first-of-type{border-top:0}
+.g-legge summary{cursor:pointer;padding:14px 0;display:flex;gap:4px 12px;align-items:baseline;flex-wrap:wrap}
+.g-legge summary b{font-size:18px;letter-spacing:-.02em}
+.g-legge summary span{font-size:13px;color:var(--muted)}
+.g-legge p{white-space:pre-line;overflow-wrap:anywhere;padding-bottom:16px;max-width:70ch}
+@media (max-width:760px){.g-box.meta{grid-column:span 6}.g-box{padding:22px 20px}}
+</style>
 </head>
 <body>
 
@@ -473,7 +508,7 @@ body.mostra-update > header.hero, body.mostra-update > section{display:none}
   <div class="wrap">
     <a class="logo" href="#top"><i></i>MillenniumRP</a>
     <div class="links">
-      <a href="#entra">Entra</a><a href="#store">Store</a><a href="#forum">Forum</a><a href="#update">Update</a><a href="#regolamento">Regolamento</a><a href="#area">Gestionale</a>
+      <a href="#entra">Entra</a><a href="#store">Store</a><a href="#forum">Forum</a><a href="#update">Update</a><a href="#giustizia">Giustizia</a><a href="#regolamento">Regolamento</a><a href="#area">Gestionale</a>
     </div>
   </div>
 </nav>
@@ -652,6 +687,7 @@ body.mostra-update > header.hero, body.mostra-update > section{display:none}
 <main id="area" hidden aria-live="polite"><div class="wrap" id="areaWrap"></div></main>
 
 <main id="update" hidden><div class="wrap" id="updateWrap"></div></main>
+<main id="giustizia" hidden><div class="wrap" id="giustiziaWrap"></div></main>
 <main id="forum" hidden><div class="wrap" id="forumWrap"></div></main>
 <main id="legale" hidden><div class="wrap" id="legaleWrap"></div></main>
 
@@ -1694,6 +1730,99 @@ var LEGALE={
   addEventListener('hashchange',route);route();
 })();
 
+</script>
+<script>
+/* Giustizia: cariche, borsa, fondi del Palazzo e leggi (/api/giustizia, solo dati pubblici) */
+(function(){
+  var G=document.getElementById('giustizia'),W=document.getElementById('giustiziaWrap');
+  var API=window.MRP_API||'https://api.millenniumrp.it',dati=null,errore=false,timer=null,scorsa=0,aperte={},puntato=-1;
+  var NS='http://www.w3.org/2000/svg';
+  var E0=new Intl.NumberFormat('it-IT',{style:'currency',currency:'EUR',maximumFractionDigits:0}),E2=new Intl.NumberFormat('it-IT',{style:'currency',currency:'EUR'});
+  function dec(n){return n.toLocaleString('it-IT',{minimumFractionDigits:2,maximumFractionDigits:2})}
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+  function box(c,t){var b=el('section','g-box '+c),h=el('h3',null,t);b.appendChild(h);b.h=h;return b}
+  function righe(L){var d=el('dl','g-righe');L.forEach(function(r){var x=el('div');x.appendChild(el('dt',null,r[0]));x.appendChild(el('dd',null,r[1]));d.appendChild(x)});return d}
+  function persone(ente){return (dati.cariche||[]).filter(function(c){return c.ente===ente}).map(function(c){return [c.ruolo,c.nomi.join(', ')]})}
+  function svg(t,a){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);return e}
+
+  function grafico(b){
+    var S=b.storia.map(function(q){return q*b.scala}),n=S.length,g=el('div','g-graf');
+    var min=Math.min.apply(null,S),max=Math.max.apply(null,S),m=Math.max((max-min)*.12,.05),lo=min-m,hi=max+m,H=220;
+    function X(i){return i/(n-1)*1000}function Y(v){return H-(v-lo)/(hi-lo)*H}
+    var s=svg('svg',{viewBox:'0 0 1000 '+H,preserveAspectRatio:'none',role:'img','aria-label':'Prezzo di un\'azione: minimo '+E2.format(min)+', massimo '+E2.format(max)+', adesso '+E2.format(S[n-1])});
+    [max,min].forEach(function(v){s.appendChild(svg('line',{x1:0,x2:1000,y1:Y(v),y2:Y(v),stroke:'var(--line)','stroke-width':1,'vector-effect':'non-scaling-stroke'}))});
+    s.appendChild(svg('polyline',{points:S.map(function(v,i){return X(i).toFixed(1)+','+Y(v).toFixed(1)}).join(' '),fill:'none',stroke:'var(--accent)','stroke-width':2,'stroke-linejoin':'round','stroke-linecap':'round','vector-effect':'non-scaling-stroke'}));
+    var cr=svg('line',{y1:0,y2:H,stroke:'var(--muted)','stroke-width':1,'vector-effect':'non-scaling-stroke',visibility:'hidden'});s.appendChild(cr);g.appendChild(s);
+    if(max>min)[max,min].forEach(function(v){var t=el('span','sc',E2.format(v));t.style.top=Y(v)+'px';g.appendChild(t)});
+    var leg=el('span','leg');leg.hidden=true;g.appendChild(leg);
+    function fa(i){var d=Math.round((n-1-i)*b.colonnaSecondi/60);return d<1?'adesso':d+' min fa'}
+    function punta(i){puntato=i;if(i<0||i>=n){cr.setAttribute('visibility','hidden');leg.hidden=true;return}
+      cr.setAttribute('x1',X(i));cr.setAttribute('x2',X(i));cr.setAttribute('visibility','visible');leg.hidden=false;leg.textContent=E2.format(S[i])+' · '+fa(i);leg.style.left=Math.min(86,Math.max(14,i/(n-1)*100))+'%'}
+    s.addEventListener('pointermove',function(e){var r=s.getBoundingClientRect();punta(Math.max(0,Math.min(n-1,Math.round((e.clientX-r.left)/r.width*(n-1)))))});
+    s.addEventListener('pointerleave',function(){punta(-1)});
+    var t=el('div','tempi');t.appendChild(el('span',null,fa(0)));t.appendChild(el('span',null,'adesso'));g.appendChild(t);
+    if(puntato>=0)punta(puntato);
+    return g;
+  }
+
+  function bBorsa(){
+    var b=dati.borsa,x=box('','Borsa del Palazzo');
+    if(!b){x.appendChild(el('p','g-sotto','Quotazione non disponibile.'));return x}
+    x.h.appendChild(el('span','g-stato',b.aperta?'Aperta':'Chiusa'));
+    x.appendChild(el('div','g-num',E2.format(b.prezzo)));
+    var o=Math.abs(b.oggi)<.005?0:b.oggi,p=el('p','g-sotto');
+    p.appendChild(el('b',o>0?'g-su':o<0?'g-giu':'',(o>0?'▲ +':o<0?'▼ −':'')+dec(Math.abs(o))+'%'));p.appendChild(document.createTextNode(' oggi, prezzo di un\'azione'));x.appendChild(p);
+    if(b.storia.length>1){b.scala=b.prezzo/b.storia[b.storia.length-1];x.appendChild(grafico(b))}
+    return x;
+  }
+  function bSaldo(){
+    var f=dati.fondi,x=box('meta','Saldo del Palazzo');
+    if(!f){x.appendChild(el('p','g-sotto','Nessun fondo in borsa.'));return x}
+    if(f.emergenza)x.h.appendChild(el('span','g-stato allerta','Stato di emergenza'));
+    x.appendChild(el('div','g-num',E0.format(f.valore)));x.appendChild(el('p','g-sotto','Valore in borsa adesso'));
+    x.appendChild(righe([['Utilizzabili',E0.format(f.utilizzabili)],[f.emergenza?'Riserva sbloccata':'Bloccati',E0.format(f.bloccati)]]));
+    return x;
+  }
+  function bPalazzo(){
+    var x=box('meta','Il Palazzo'),L=persone('stato');
+    x.appendChild(el('p','g-sotto','La sede di Re e Premier, da dove si governa la città.'));
+    x.appendChild(L.length?righe(L):el('p','g-sotto','Nessuna carica assegnata.'));return x;
+  }
+  function bMagistratura(){
+    var L=persone('giustizia');if(!L.length)return null;
+    var x=box('','Magistratura');x.appendChild(righe(L));return x;
+  }
+  function bLeggi(){
+    var x=box('','Leggi'),L=dati.leggi||[];
+    if(!L.length){x.appendChild(el('p','g-sotto','Nessuna legge pubblicata per ora.'));return x}
+    L.forEach(function(l){
+      var k=l.tipo+l.numero+l.titolo,d=el('details','g-legge'),s=el('summary');
+      s.appendChild(el('b',null,l.titolo));s.appendChild(el('span',null,[(l.tipo+' '+l.numero).trim(),l.data,l.stato].filter(Boolean).join(' · ')));
+      d.appendChild(s);d.appendChild(el('p',null,l.testo+(l.firma?'\n\nFirmato: '+l.firma:'')));
+      d.open=!!aperte[k];d.addEventListener('toggle',function(){aperte[k]=d.open});x.appendChild(d);
+    });
+    return x;
+  }
+  function disegna(){
+    W.textContent='';
+    var t=el('div','g-testa');t.appendChild(el('p','eyebrow','Giustizia'));t.appendChild(el('h2','big','Il Palazzo, in chiaro.'));
+    t.appendChild(el('p','lead','Chi governa, quanto c\'è in cassa, come va la borsa e quali leggi valgono in città.'));W.appendChild(t);
+    if(!dati){W.appendChild(el('p','g-sotto center',errore?'Server non raggiungibile. Riprova tra poco.':'Caricamento…'));return}
+    if(errore)W.appendChild(el('p','g-sotto center','Server non raggiungibile: questi sono gli ultimi dati ricevuti.'));
+    var g=el('div','g-griglia');[bBorsa(),bSaldo(),bPalazzo(),bMagistratura(),bLeggi()].forEach(function(b){if(b)g.appendChild(b)});W.appendChild(g);
+  }
+  function carica(){
+    if(document.hidden)return;
+    var io=++scorsa;
+    fetch(API+'/api/giustizia',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){if(!j||!j.ok)throw 0;if(io!==scorsa)return;dati=j;errore=false})
+      .catch(function(){if(io===scorsa)errore=true}).then(function(){if(io===scorsa&&!G.hidden){var f=document.activeElement,i=f&&W.contains(f)?[].indexOf.call(W.querySelectorAll('summary'),f):-1;disegna();if(i>=0){var q=W.querySelectorAll('summary')[i];if(q)q.focus()}}});
+  }
+  function route(){
+    var on=location.hash==='#giustizia';document.body.classList.toggle('mostra-giustizia',on);G.hidden=!on;clearInterval(timer);
+    if(on){disegna();scrollTo(0,0);carica();timer=setInterval(carica,10000)}
+  }
+  addEventListener('hashchange',route);route();
+})();
 </script>
 </body>
 </html>
