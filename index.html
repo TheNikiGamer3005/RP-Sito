@@ -501,6 +501,66 @@ body.mostra-giustizia > header.hero, body.mostra-giustizia > section{display:non
 .g-legge p{white-space:pre-line;overflow-wrap:anywhere;padding-bottom:16px;max-width:70ch}
 @media (max-width:760px){.g-box.meta{grid-column:span 6}.g-box{padding:22px 20px}}
 </style>
+<style id="an-css">
+body.mostra-analytics > header.hero, body.mostra-analytics > section{display:none}
+#analytics{--serie1:#0a6cff;--serie2:#c2570c;padding-block:56px 110px;min-height:70vh}
+#analytics section{padding-block:22px}
+:root[data-theme="dark"] #analytics{--serie1:#2f8bff;--serie2:#d9772b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #analytics{--serie1:#2f8bff;--serie2:#d9772b}}
+.a-testa{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.a-testa h2{font-size:clamp(34px,5vw,52px);font-weight:700;letter-spacing:-.04em;line-height:1.05}
+.a-testa .schede{margin:0 0 0 auto;width:auto}.a-testa .schede button{white-space:nowrap}
+.a-griglia{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.a-box{grid-column:span 12;min-width:0;background:var(--tile);border:1px solid var(--line);border-radius:22px;padding:22px 24px}
+#analytics .a-box{padding:22px 24px}
+.a-box.t{grid-column:span 4}.a-box.m{grid-column:span 6}.a-box.q{grid-column:span 3}
+.a-box>h3{font-size:15px;font-weight:600;letter-spacing:-.01em;color:var(--muted)}
+.a-num{font-size:clamp(21px,3vw,34px);font-weight:700;letter-spacing:-.03em;line-height:1.15;margin-top:4px;overflow-wrap:anywhere}
+.a-nota{color:var(--muted);font-size:13.5px;margin-top:4px}
+.a-nota b{color:var(--fg);font-weight:600}
+.a-scelte{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.a-scelte button{font:inherit;font-size:13.5px;font-weight:500;background:var(--tile2);color:var(--fg);border:1px solid var(--line);border-radius:980px;padding:6px 13px;cursor:pointer}
+.a-scelte button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.a-graf{position:relative;margin-top:30px;padding-right:58px}
+.a-graf svg{display:block;width:100%;height:200px;overflow:visible;touch-action:pan-y}
+.a-graf .y{position:absolute;right:0;width:52px;font-size:12px;color:var(--muted);transform:translateY(-50%);font-variant-numeric:tabular-nums}
+.a-graf .x{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:8px}
+.a-graf .leg{position:absolute;top:-28px;transform:translateX(-50%);background:var(--fg);color:var(--bg);font-size:12.5px;font-weight:600;border-radius:8px;padding:4px 9px;pointer-events:none;white-space:nowrap;font-variant-numeric:tabular-nums;z-index:2}
+.a-legenda{display:flex;gap:18px;flex-wrap:wrap;font-size:13.5px;margin-top:10px}
+.a-legenda i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:7px;vertical-align:middle}
+.a-barre{margin-top:12px;display:grid;gap:10px}
+.a-barre>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;font-size:14.5px}
+.a-barre span{min-width:0;overflow-wrap:anywhere}
+.a-barre b{font-weight:600;font-variant-numeric:tabular-nums}
+.a-barre em{grid-column:1/-1;height:6px;display:block}
+.a-barre em i{display:block;height:100%;min-width:2px;border-radius:0 4px 4px 0;background:var(--serie1)}
+.a-tab{overflow-x:auto;margin-top:10px}
+.a-tab table{width:100%;border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums}
+.a-tab th{font-weight:500;color:var(--muted);font-size:13px}
+.a-tab th,.a-tab td{text-align:right;padding:9px 0 9px 16px;border-top:1px solid var(--line);white-space:nowrap}
+.a-tab tr:first-child th{border-top:0}
+.a-tab th:first-child,.a-tab td:first-child{text-align:left;padding-left:0;white-space:normal;min-width:130px}
+.a-box details{margin-top:14px;font-size:14px}.a-box summary{cursor:pointer;color:var(--muted)}
+.a-testa~.schede{margin:0 0 14px;width:auto}
+.a-cerca{font:inherit;width:100%;max-width:420px;padding:11px 18px;border-radius:980px;border:1px solid var(--line);background:var(--tile);color:var(--fg)}
+.a-persone{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:16px}
+.a-persone button{font:inherit;text-align:left;background:var(--tile);color:var(--fg);border:1px solid var(--line);border-radius:16px;padding:12px 16px;cursor:pointer;display:grid;min-width:0}
+.a-persone button:hover{border-color:var(--accent)}.a-persone b{overflow-wrap:anywhere;font-weight:600}
+.a-persone span{font-size:13px;color:var(--muted)}.a-persone .on::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#30d158;margin-right:6px}
+.a-link{font:inherit;font-size:14.5px;border:0;background:none;color:var(--accent);cursor:pointer;padding:0}
+.a-chi{margin-bottom:14px}.a-chi h3{font-size:28px;font-weight:700;letter-spacing:-.03em;margin-top:4px}
+.a-esito{background:var(--tile2);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:14px;font-size:15px}
+.a-riga{font:inherit;font-size:14.5px;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;color:var(--fg);padding:12px 0;cursor:pointer;display:grid;grid-template-columns:58px minmax(0,1.2fr) minmax(0,1fr) minmax(0,1.3fr);gap:12px;font-variant-numeric:tabular-nums}
+.a-copie h3{margin-bottom:10px}.a-riga:hover .m{color:var(--accent)}.a-riga .l,.a-riga span:not(.m){color:var(--muted)}.a-riga.morte .m{font-weight:700}
+.a-dentro{padding:6px 0 20px}.a-due{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.a-ogg h4{font-size:14px;margin-bottom:6px}.a-ogg>div{display:flex;gap:10px;font-size:14.5px;padding:5px 0}.a-ogg span{min-width:0;overflow-wrap:anywhere}.a-ogg em{margin-left:auto;font-style:normal;color:var(--muted);font-size:13px;white-space:nowrap}
+#analytics .a-btn{font:inherit;font-size:15px;font-weight:600;border:0;border-radius:980px;padding:10px 20px;background:var(--accent);color:#fff;cursor:pointer}.a-dentro>.a-btn{margin-top:18px}
+.a-conf{margin-top:18px;background:var(--tile2);border:1px solid var(--line);border-radius:16px;padding:16px 18px;font-size:15px;display:grid;gap:10px}
+.a-mal{font-size:18px;font-weight:600;margin-top:10px}
+@media (max-width:760px){.a-riga{grid-template-columns:50px 1fr auto}.a-riga .l{grid-column:2/-1}.a-due{grid-template-columns:1fr}}
+@media (max-width:900px){.a-box.t,.a-box.q{grid-column:span 6}}
+@media (max-width:760px){.a-box.m{grid-column:span 12}.a-testa .schede{margin-left:0}#analytics .a-box{padding:18px}.a-box.q{grid-column:span 6}.a-box.a-lista{grid-column:span 12}}
+</style>
 </head>
 <body>
 
@@ -508,7 +568,7 @@ body.mostra-giustizia > header.hero, body.mostra-giustizia > section{display:non
   <div class="wrap">
     <a class="logo" href="#top"><i></i>MillenniumRP</a>
     <div class="links">
-      <a href="#entra">Entra</a><a href="#store">Store</a><a href="#forum">Forum</a><a href="#update">Update</a><a href="#giustizia">Giustizia</a><a href="#regolamento">Regolamento</a><a href="#area">Gestionale</a>
+      <a href="#entra">Entra</a><a href="#store">Store</a><a href="#forum">Forum</a><a href="#update">Update</a><a href="#giustizia">Giustizia</a><a href="#regolamento">Regolamento</a><a href="#area">Gestionale</a><a href="#staff" id="navStaff" hidden>Staff</a>
     </div>
   </div>
 </nav>
@@ -687,6 +747,7 @@ body.mostra-giustizia > header.hero, body.mostra-giustizia > section{display:non
 <main id="area" hidden aria-live="polite"><div class="wrap" id="areaWrap"></div></main>
 
 <main id="update" hidden><div class="wrap" id="updateWrap"></div></main>
+<main id="analytics" hidden><div class="wrap" id="analyticsWrap"></div></main>
 <main id="giustizia" hidden><div class="wrap" id="giustiziaWrap"></div></main>
 <main id="forum" hidden><div class="wrap" id="forumWrap"></div></main>
 <main id="legale" hidden><div class="wrap" id="legaleWrap"></div></main>
@@ -1659,7 +1720,7 @@ var LEGALE={
   titolare:'Francesco Lamberti',   // es. il genitore maggiorenne intestatario di Tebex
   citta:'Reggio Emilia',                             // solo il comune, niente indirizzo di casa
   email:'mc.millenniumrp@gmail.com',                 // es. millenniumrp.staff@gmail.com
-  aggiornato:'7 dicembre 2026',
+  aggiornato:'25 dicembre 2026',
   mesiConsenso:6                               // dopo quanti mesi richiedere il consenso
 };
 (function(){
@@ -1688,7 +1749,7 @@ var LEGALE={
 '<li><b>Dati di navigazione</b>: indirizzo IP, browser, pagine richieste e orario, registrati in automatico dal servizio che ospita il sito (Vercel) e dal server di gioco.</li>'+
 '<li><b>Accesso con Discord</b> (solo se lo usi): ID, nome utente e immagine del profilo Discord, collegati al tuo nick di Minecraft.</li>'+
 '<li><b>Telegram</b> (solo se lo colleghi): ID della chat e nome utente, per inviarti le notifiche che hai scelto.</li>'+
-'<li><b>Dati di gioco</b>: nick, UUID di Minecraft, personaggio, lavoro, soldi e oggetti di gioco (valori di fantasia, senza valore reale), messaggi del forum.</li>'+
+'<li><b>Dati di gioco</b>: nick, UUID di Minecraft, personaggio, lavoro, soldi e oggetti di gioco (valori di fantasia, senza valore reale), orari di ingresso e uscita dal server, morti del personaggio, copie dell\'inventario degli ultimi 14 giorni, messaggi del forum. Statistiche, inventari e condizioni del personaggio li vede solo lo staff da Admin in su. Le visite alle pagine del sito si contano senza cookie e senza salvare l\'indirizzo IP.</li>'+
 '<li><b>Preferenze salvate nel tuo browser</b> (vedi Cookie policy).</li>'+
 '<li><b>Acquisti</b> : li gestisce Tebex; noi riceviamo solo nick, pacchetto e stato del pagamento, mai i dati della carta.</li></ul>'+
 '<h2>3. Perché e su quale base</h2><table><tr><th>Finalità</th><th>Base giuridica</th></tr>'+
@@ -1828,6 +1889,280 @@ var LEGALE={
     if(on){disegna();scrollTo(0,0);carica();timer=setInterval(carica,10000)}
   }
   addEventListener('hashchange',route);route();
+})();
+</script>
+<script>
+/* Zona Staff (analytics, inventari, giocatori): solo da Admin in su. Il permesso lo controlla il Portale (/api/analytics e /api/staff/*); qui si nasconde solo il link. */
+(function(){
+  var S=document.getElementById('analytics'),W=document.getElementById('analyticsWrap'),L=document.getElementById('navStaff');
+  var API=window.MRP_API||'https://api.millenniumrp.it',NS='http://www.w3.org/2000/svg';
+  var dati=null,problema='',giorni=7,metrica='unici',timer=null,scorsa=0,tabella=false,contata='';
+  var SCHEDE=[['analytics','Analytics'],['inventari','Inventari'],['giocatori','Giocatori']],scheda='analytics',chiuso=false,errore='',elenco=null,cerca='',chi=null,copie=null,quali='tutte',aperta=null,oggetti=null,conferma=false,esito='',ficha=null;
+  var E0=new Intl.NumberFormat('it-IT',{style:'currency',currency:'EUR',maximumFractionDigits:0}),EC=new Intl.NumberFormat('it-IT',{style:'currency',currency:'EUR',notation:'compact',maximumFractionDigits:1});
+  var METRICHE=[['unici','Giocatori unici'],['nuovi','Nuovi giocatori'],['picco','Picco online'],['ore','Ore giocate'],['morti','Morti'],['visite','Visite al sito']];
+  var PAGINE={home:'Home',store:'Store',forum:'Forum',update:'Update',giustizia:'Giustizia',regolamento:'Regolamento',area:'Gestionale'};
+  function num(n){return n.toLocaleString('it-IT',{maximumFractionDigits:1})}
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+  function svg(t,a){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);return e}
+  function box(c,t){var b=el('section','a-box '+c);b.appendChild(el('h3',null,t));return b}
+  function nota(b,t){b.appendChild(el('p','a-nota',t));return b}
+  function gg(s){var p=s.split('-');return p[2]+'/'+p[1]}
+  function ora(ms){return new Date(ms).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})}
+  function quando(ms){return new Date(ms).toLocaleString('it-IT',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}
+  function durata(min){var g=Math.floor(min/1440),h=Math.floor(min%1440/60),m=Math.floor(min%60);return g?g+' g '+h+' h':h?h+' h '+m+' min':m+' min'}
+  function numero(c,t,v,sotto){var b=box(c,t);b.appendChild(el('div','a-num',v));if(sotto)nota(b,sotto);return b}
+
+  function confronto(c){
+    if(c[1]==null)return 'Confronto non ancora disponibile';
+    var d=c[0]-c[1];return (d>0?'▲ +'+num(d):d<0?'▼ −'+num(-d):'Come')+(d?' rispetto ai ':' i ')+giorni+' giorni prima';
+  }
+  function massimo(v){if(v<=4)return 4;var p=Math.pow(10,Math.floor(Math.log10(v)));return [1,2,4,5,10].map(function(k){return k*p}).filter(function(k){return k>=v})[0]}
+
+  /* o: {tipo:'barre'|'linea', serie:[{v:[],c}], x:[etichette], scala:fn, dillo:fn(i), interi, descr} */
+  function grafico(o){
+    var g=el('div','a-graf'),n=o.x.length,H=200,P=1000,alto=massimo(Math.max.apply(null,o.serie.map(function(s){return Math.max.apply(null,s.v.map(function(v){return v||0}))})));
+    if(o.tetto)alto=o.tetto;
+    function X(i){return o.tipo==='barre'?(i+.5)/n*P:n<2?P/2:i/(n-1)*P}function Y(v){return H-v/alto*H}
+    var s=svg('svg',{viewBox:'0 0 '+P+' '+H,preserveAspectRatio:'none',role:'img','aria-label':o.descr});
+    [0,alto/2,alto].forEach(function(v){s.appendChild(svg('line',{x1:0,x2:P,y1:Y(v),y2:Y(v),stroke:'var(--line)','stroke-width':1,'vector-effect':'non-scaling-stroke'}));
+      var y=el('span','y',(o.scala||num)(v));y.style.top=Y(v)+'px';g.appendChild(y)});
+    var cr=svg('line',{y1:0,y2:H,stroke:'var(--muted)','stroke-width':1,'vector-effect':'non-scaling-stroke',visibility:'hidden'}),barre=[];
+    o.serie.forEach(function(q){
+      if(o.tipo==='barre')q.v.forEach(function(v,i){if(!v)return;var l=P/n*.68,b=svg('rect',{x:X(i)-l/2,y:Y(v),width:l,height:H-Y(v),fill:q.c});barre[i]=b;s.appendChild(b)});
+      else{var pezzi=[],p=[];q.v.forEach(function(v,i){if(v==null){if(p.length)pezzi.push(p);p=[]}else p.push(X(i).toFixed(1)+','+Y(v).toFixed(1))});if(p.length)pezzi.push(p);
+        pezzi.forEach(function(p){s.appendChild(svg('polyline',{points:(p.length<2?[p[0],p[0]]:p).join(' '),fill:'none',stroke:q.c,'stroke-width':2,'stroke-linejoin':'round','stroke-linecap':'round','vector-effect':'non-scaling-stroke'}))})}
+    });
+    if(o.tipo!=='barre')s.appendChild(cr);g.appendChild(s);
+    var leg=el('span','leg');leg.hidden=true;g.appendChild(leg);
+    s.addEventListener('pointermove',function(e){var r=s.getBoundingClientRect(),f=(e.clientX-r.left)/r.width,i=Math.max(0,Math.min(n-1,o.tipo==='barre'?Math.floor(f*n):Math.round(f*(n-1))));
+      cr.setAttribute('x1',X(i));cr.setAttribute('x2',X(i));cr.setAttribute('visibility','visible');barre.forEach(function(b,k){b.setAttribute('opacity',k===i?1:.45)});
+      leg.textContent=o.dillo(i);leg.hidden=false;var m=leg.offsetWidth/2,x=X(i)/P*r.width;leg.style.left=Math.max(m,Math.min(r.width+58-m,x))+'px'});
+    s.addEventListener('pointerleave',function(){leg.hidden=true;cr.setAttribute('visibility','hidden');barre.forEach(function(b){b.removeAttribute('opacity')})});
+    var t=el('div','x');[0,Math.floor((n-1)/2),n-1].filter(function(v,i,a){return a.indexOf(v)===i}).forEach(function(i){t.appendChild(el('span',null,o.x[i]))});g.appendChild(t);
+    return g;
+  }
+  function barre(b,L,f,vuoto){
+    if(!L||!L.length)return nota(b,vuoto);
+    var d=el('div','a-barre'),max=Math.max.apply(null,L.map(function(r){return r[1]}));
+    L.forEach(function(r){var x=el('div'),e=el('em'),i=el('i');x.appendChild(el('span',null,r[0]));x.appendChild(el('b',null,(f||num)(r[1])));i.style.width=(max?Math.max(0,r[1])/max*100:0)+'%';e.appendChild(i);x.appendChild(e);d.appendChild(x)});
+    b.appendChild(d);return b;
+  }
+  function tab(testa,righe){
+    var w=el('div','a-tab'),t=el('table'),h=el('tr');testa.forEach(function(x){var c=el('th',null,x);c.scope='col';h.appendChild(c)});t.appendChild(h);
+    righe.forEach(function(r){var y=el('tr');r.forEach(function(x){y.appendChild(el('td',null,x))});t.appendChild(y)});w.appendChild(t);return w;
+  }
+
+  function bAdesso(g){
+    var a=dati.adesso,b=numero('q','In gioco adesso',a.online+' / '+a.posti);if(a.nomi.length)nota(b,a.nomi.join(', '));g.appendChild(b);
+    g.appendChild(numero('q','TPS',num(a.tps),a.tps>=19?'Il server va bene':a.tps>=17?'Qualche rallentamento':'Il server è in affanno'));
+    g.appendChild(numero('q','Tempo per tick',num(a.mspt)+' ms','Sopra i 50 ms il server rallenta'));
+    g.appendChild(numero('q','Memoria',num(a.ram/1024)+' GB','Su '+num(a.ramMax/1024)+' GB, acceso da '+durata((Date.now()-a.acceso)/6e4)));
+  }
+  function bTotali(g){
+    var t=dati.totali;
+    METRICHE.forEach(function(m){var b=numero('t',m[1],num(t[m[0]][0]),confronto(t[m[0]]));if(m[0]==='picco'&&t.quandoPicco)nota(b,'Il '+quando(t.quandoPicco));g.appendChild(b)});
+  }
+  function bAndamento(){
+    var b=box('','Giorno per giorno'),nome=METRICHE.filter(function(m){return m[0]===metrica})[0][1],s=el('div','a-scelte');
+    METRICHE.forEach(function(m){var k=el('button',null,m[1]);k.type='button';k.dataset.k='m'+m[0];k.setAttribute('aria-pressed',m[0]===metrica);k.onclick=function(){metrica=m[0];ridisegna()};s.appendChild(k)});b.appendChild(s);
+    var V=dati.serie.map(function(x){return x[metrica]}),X=dati.serie.map(function(x){return gg(x.g)});
+    b.appendChild(grafico({tipo:'barre',serie:[{v:V,c:'var(--serie1)'}],x:X,descr:nome+' per giorno',dillo:function(i){return X[i]+' · '+(V[i]==null?'dato non raccolto':num(V[i]))}}));
+    var d=el('details'),q=el('summary',null,'Vedi la tabella');q.dataset.k='tabella';d.appendChild(q);d.open=tabella;d.addEventListener('toggle',function(){tabella=d.open});
+    d.appendChild(tab(['Giorno'].concat(METRICHE.map(function(m){return m[1]})),dati.serie.slice().reverse().map(function(x){return [gg(x.g)].concat(METRICHE.map(function(m){return x[m[0]]==null?'—':num(x[m[0]])}))})));b.appendChild(d);
+    return b;
+  }
+  function b24(){
+    var b=box('m','Ultime 24 ore'),U=dati.ultime24;if(U.length<2)return nota(b,'Servono almeno 10 minuti di dati.');
+    /* un buco piu' lungo di 10 minuti = server spento */
+    var P=[];U.forEach(function(u,i){if(i&&u[0]-U[i-1][0]>6e5)P.push([u[0]-3e5,null]);P.push(u)});
+    var tps=Math.min.apply(null,U.map(function(u){return u[2]})),ms=Math.max.apply(null,U.map(function(u){return u[3]}));
+    b.appendChild(grafico({tipo:'linea',serie:[{v:P.map(function(u){return u[1]}),c:'var(--serie1)'}],x:P.map(function(u){return ora(u[0])}),descr:'Giocatori online nelle ultime 24 ore',
+      dillo:function(i){return ora(P[i][0])+' · '+(P[i][1]==null?'server spento':P[i][1]+' online, '+num(P[i][2])+' TPS')}}));
+    return nota(b,'TPS più basso '+num(tps)+', tick più lento '+num(ms)+' ms');
+  }
+  function bOre(){
+    var b=box('m','Online in media, per ora del giorno'),V=dati.ore,max=-1;V.forEach(function(v,i){if(v&&(max<0||v>V[max]))max=i});
+    b.appendChild(grafico({tipo:'barre',serie:[{v:V,c:'var(--serie1)'}],x:V.map(function(_,i){return i+':00'}),descr:'Giocatori online in media per ora',dillo:function(i){return i+':00 · '+(V[i]==null?'nessun dato':num(V[i])+' in media')}}));
+    return nota(b,max<0?'Ancora nessun giocatore registrato.':'L\'ora migliore è '+max+':00, buona per gli eventi.');
+  }
+  function bGiocatori(g){
+    var t=dati.totali;
+    g.appendChild(numero('q','Durata di un accesso',t.minutiAccesso==null?'—':durata(t.minutiAccesso),'In media'));
+    g.appendChild(numero('q','Nuovi che tornano',t.nuoviProvati?Math.round(t.nuoviTornati/t.nuoviProvati*100)+'%':'—',t.nuoviProvati?t.nuoviTornati+' su '+t.nuoviProvati+', in un giorno successivo':'Si sa dal giorno dopo l\'arrivo'));
+    g.appendChild(numero('q','Da Bedrock',num(t.bedrock),'Su '+num(t.unici[0])+' giocatori unici'));
+    g.appendChild(numero('q','Giocatori di sempre',num(t.registrati),'Entrati almeno una volta'));
+    g.appendChild(barre(box('t a-lista','I più attivi'),dati.attivi,durata,'Nessun accesso registrato.'));
+    g.appendChild(barre(box('t a-lista','Cause di morte'),dati.cause,null,'Nessuna morte registrata.'));
+    var b=box('t a-lista','Chi uccide e chi muore');
+    if(!dati.vittime.length)nota(b,'Nessuna morte registrata.');
+    else{nota(b,'Più uccisioni');barre(b,dati.uccisori,null,'Nessuna.');nota(b,'Più morti');barre(b,dati.vittime)}
+    g.appendChild(b);
+  }
+  function bEconomia(g){
+    var e=dati.economia;if(!e){g.appendChild(nota(box('','Economia'),'Dati non disponibili.'));return}
+    g.appendChild(numero('q','Sui conti dei cittadini',E0.format(e.cittadini),e.conti+' conti, contanti esclusi'));
+    g.appendChild(numero('q','Sui conti aziendali',E0.format(e.aziende),'Altri '+E0.format(e.fondi)+' nei fondi in borsa'));
+    g.appendChild(numero('q','Spesi dai cittadini',E0.format(e.spesi),'Pagamenti negli ultimi '+giorni+' giorni'));
+    g.appendChild(numero('q','Stipendi ricevuti',E0.format(e.stipendi),'Sul conto, negli ultimi '+giorni+' giorni'));
+    var b=box('','Soldi sui conti'),l=el('div','a-legenda'),X=dati.serie.map(function(x){return gg(x.g)}),A=dati.serie.map(function(x){return x.cittadini}),B=dati.serie.map(function(x){return x.aziende});
+    [['Cittadini','var(--serie1)'],['Aziende','var(--serie2)']].forEach(function(s){var k=el('span'),i=el('i');i.style.background=s[1];k.appendChild(i);k.appendChild(document.createTextNode(s[0]));l.appendChild(k)});b.appendChild(l);
+    b.appendChild(grafico({tipo:'linea',serie:[{v:A,c:'var(--serie1)'},{v:B,c:'var(--serie2)'}],x:X,scala:function(v){return EC.format(v)},descr:'Soldi sui conti di cittadini e aziende, per giorno',dillo:function(i){return X[i]+' · cittadini '+E0.format(A[i])+', aziende '+E0.format(B[i])}}));
+    g.appendChild(b);
+    var z=box('','Aziende');z.appendChild(tab(['Azienda','Dipendenti','Entrate','Uscite','Saldo'],e.elenco.map(function(a){return [a.nome,num(a.dipendenti),E0.format(a.entrate),E0.format(a.uscite),E0.format(a.saldo)]})));
+    g.appendChild(nota(z,'Entrate e uscite degli ultimi '+giorni+' giorni, senza borsa e rettifiche dello staff.'));
+    g.appendChild(barre(box('m','Conti più ricchi'),e.ricchi,E0.format,'Nessun conto.'));
+    var q=dati.store,s=box('m','Store');if(!q)nota(s,'Dati non disponibili.');else s.appendChild(tab(['BitMit e sostenitori',''],[['BitMit in mano ai giocatori',num(q.bitmit)],['BitMit spesi negli ultimi '+giorni+' giorni',num(q.spesi)],['Sostenitori attivi',num(q.sostenitori)]]));g.appendChild(s);
+  }
+  function bStaff(g){
+    var s=dati.staff,p=dati.polizia;
+    if(s){
+      var b=box('t a-lista','Ticket');b.appendChild(tab(['Assistenza',''],[['Aperti adesso',num(s.ticketAperti)],['Arrivati in '+giorni+' giorni',num(s.ticketNuovi)],['Tempo medio di chiusura',s.minutiChiusura<0?'—':durata(s.minutiChiusura)]]));g.appendChild(b);
+      g.appendChild(barre(box('t a-lista','Sanzioni'),s.sanzioni,null,'Nessuna sanzione nel periodo.'));
+      g.appendChild(barre(box('t a-lista','Azioni dello staff'),s.attivita,null,'Nessuna azione nel periodo.'));
+    }
+    if(p){var c=box('m','Polizia');c.appendChild(tab(['Ultimi '+giorni+' giorni',''],[['Reati registrati',num(p.reati)],['Multe',num(p.multe)+' per '+E0.format(p.importo)],['Ricercati adesso',num(p.ricercati)],['Detenuti adesso',num(p.detenuti)]]));g.appendChild(c)}
+    g.appendChild(barre(box('m','Pagine del sito più viste'),dati.pagine.map(function(r){return [PAGINE[r[0]]||r[0],r[1]]}),null,'Ancora nessuna visita contata.'));
+  }
+
+  function scelta(nome,voci,ora,sigla,fai){
+    var s=el('div','schede');s.setAttribute('role','group');s.setAttribute('aria-label',nome);
+    voci.forEach(function(v){var b=el('button',null,v[1]);b.type='button';b.dataset.k=sigla+v[0];b.setAttribute('aria-pressed',v[0]===ora);b.setAttribute('aria-selected',v[0]===ora);b.onclick=function(){fai(v[0])};s.appendChild(b)});return s;
+  }
+
+  /* ---- scelta del giocatore, comune a Inventari e Giocatori ---- */
+  function chiedi(p,corpo){
+    return fetch(API+'/api/staff/'+p,Object.assign({credentials:'include',cache:'no-store'},corpo?{method:'POST',body:new URLSearchParams(corpo)}:{})).then(function(r){
+      if(r.status===401||r.status===403){blocca(r.status);throw new Error(problema)}
+      return r.json().catch(function(){throw new Error('Server non raggiungibile o Portale da aggiornare.')}).then(function(j){if(!j.ok)throw new Error(j.errore||'Qualcosa non ha funzionato.');return j})});
+  }
+  function blocca(stato){dati=null;chiuso=true;problema=stato===401?'Entra con il tuo account per vedere questa pagina.':'Questa pagina è riservata allo staff, da Admin in su.'}
+  function fallito(e){errore=chiuso?'':e instanceof TypeError?'Server non raggiungibile. Riprova tra poco.':e.message}
+  function dopo(){if(!S.hidden)ridisegna()}
+  function caricaElenco(){if(document.hidden)return;chiedi('giocatori').then(function(j){elenco=j.giocatori;errore='';problema='';chiuso=false}).catch(fallito).then(function(){if(!chi||chiuso||!elenco)dopo()})}
+  function scegli(g){chi=g;copie=null;aperta=null;oggetti=null;conferma=false;esito='';ficha=null;errore='';dopo();if(g)caricaChi();else caricaElenco();scrollTo(0,0)}
+  function caricaChi(){
+    if(!chi||document.hidden)return;var io=chi,inv=scheda==='inventari';
+    chiedi((inv?'copie':'giocatore')+'?uuid='+io[0]).then(function(j){if(io!==chi)return;if(inv)copie=j;else ficha=j;errore=''}).catch(fallito).then(function(){if(io===chi&&!conferma)dopo()});
+  }
+  function vElenco(){
+    if(errore)W.appendChild(el('p','a-nota',errore));
+    if(!elenco){if(!errore)W.appendChild(el('p','a-nota','Caricamento…'));return}
+    var i=el('input','a-cerca'),box_=el('div','a-persone');i.type='search';i.placeholder='Cerca un giocatore';i.setAttribute('aria-label','Cerca un giocatore');i.value=cerca;i.dataset.k='cerca';
+    function filtra(){
+      box_.textContent='';var q=cerca.trim().toLowerCase(),L=elenco.filter(function(g){return g[1].toLowerCase().indexOf(q)>=0});
+      L.slice(0,60).forEach(function(g){var b=el('button');b.type='button';b.appendChild(el('b',null,g[1]));b.appendChild(el('span',g[2]?'on':'',g[2]?'In gioco':g[3]?quando(g[3]):'—'));b.onclick=function(){scegli(g)};box_.appendChild(b)});
+      if(!L.length)box_.appendChild(el('p','a-nota','Nessun giocatore con questo nome.'));
+      if(L.length>60)box_.appendChild(el('p','a-nota','Altri '+(L.length-60)+': scrivi il nome per trovarli.'));
+    }
+    i.addEventListener('input',function(){cerca=i.value;filtra()});filtra();W.appendChild(i);W.appendChild(box_);
+  }
+  function testaChi(){
+    var t=el('div','a-chi'),b=el('button','a-link','‹ Tutti i giocatori');b.type='button';b.onclick=function(){scegli(null)};t.appendChild(b);t.appendChild(el('h3',null,chi[1]));W.appendChild(t);
+    if(esito)W.appendChild(el('p','a-esito',esito));if(errore)W.appendChild(el('p','a-nota',errore));
+  }
+
+  /* ---- Inventari ---- */
+  function giornoDi(ms){var d=new Date(ms),o=new Date();function z(x){return new Date(x.getFullYear(),x.getMonth(),x.getDate())}var n=Math.round((z(o)-z(d))/864e5);
+    return (n===0?'Oggi, ':n===1?'Ieri, ':'')+d.toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'})}
+  function casella(i){return i<9?'Barra '+(i+1):i<36?'Zaino':i===36?'Piedi':i===37?'Gambe':i===38?'Petto':i===39?'Testa':i===40?'Altra mano':'Altro'}
+  function apriCopia(k){
+    if(aperta===k.id){aperta=null;conferma=false;dopo();return}
+    aperta=k.id;oggetti=null;conferma=false;esito='';dopo();
+    chiedi('copia?id='+k.id).then(function(j){if(aperta===k.id)oggetti=j}).catch(function(e){aperta=null;fallito(e)}).then(dopo);
+  }
+  function rimetti(k,baule){
+    conferma=false;oggetti=null;esito='Un attimo…';dopo();
+    chiedi('ripristina',{id:k.id,baule:baule?1:0}).then(function(j){esito=j.messaggio;aperta=null;errore=''}).catch(function(e){esito='';aperta=null;fallito(e)}).then(function(){dopo();caricaChi()});
+  }
+  function lista(t,L,caselle){
+    var d=el('div','a-ogg');d.appendChild(el('h4',null,t));if(!L.length)d.appendChild(el('p','a-nota','Vuoto.'));
+    L.forEach(function(o){var r=el('div');r.appendChild(el('span',null,o[1]));r.appendChild(el('b',null,'×'+o[2]));if(caselle)r.appendChild(el('em',null,casella(o[0])));d.appendChild(r)});return d;
+  }
+  function dentro(k){
+    var d=el('div','a-dentro');if(!oggetti){d.appendChild(el('p','a-nota','Caricamento…'));return d}
+    var g=el('div','a-due');g.appendChild(lista('Inventario',oggetti.inventario,true));g.appendChild(lista('Baule dell\'End',oggetti.baule,false));d.appendChild(g);
+    if(!conferma){var b=el('button','a-btn','Rimetti questo inventario');b.type='button';b.dataset.k='rimetti';b.onclick=function(){conferma=true;ridisegna();var q=W.querySelector('[data-k=conferma]');if(q)q.focus()};d.appendChild(b);return d}
+    var c=el('div','a-conf');c.appendChild(el('p',null,'Quello che '+chi[1]+' ha addosso adesso viene sostituito, livello compreso. Prima se ne salva una copia, così puoi tornare indietro.'));
+    c.appendChild(el('p',null,'Attenzione ai doppioni: se nel frattempo ha ripreso, venduto o depositato qualcosa, o se il corpo è ancora a terra, quegli oggetti (contanti compresi) esisteranno due volte.'));
+    var l=el('label'),x=el('input');x.type='checkbox';l.appendChild(x);l.appendChild(document.createTextNode(' Rimetti anche il baule dell\'End'));c.appendChild(l);
+    var a=el('div','a-scelte'),si=el('button','a-btn','Sì, rimettilo'),no=el('button',null,'Annulla');si.type=no.type='button';si.dataset.k='conferma';si.onclick=function(){rimetti(k,x.checked)};no.onclick=function(){conferma=false;ridisegna()};a.appendChild(si);a.appendChild(no);c.appendChild(a);d.appendChild(c);return d;
+  }
+  function vInventari(){
+    if(!chi)return vElenco();testaChi();
+    if(!copie){if(!errore)W.appendChild(el('p','a-nota','Caricamento…'));return}
+    if(copie.attesa){var q=copie.attesa,p=el('p','a-esito','In attesa: '+q.chi+' ha chiesto di rimettere la copia del '+quando(q.del)+'. Torna appena il giocatore è in gioco. '),b=el('button','a-link','Annulla');b.type='button';
+      b.onclick=function(){chiedi('annulla',{uuid:chi[0]}).then(function(j){esito=j.messaggio}).catch(fallito).then(function(){dopo();caricaChi()})};p.appendChild(b);W.appendChild(p)}
+    W.appendChild(scelta('Quali copie',[['tutte','Tutte'],['Morte','Solo morti']],quali,'q',function(k){quali=k;ridisegna()}));
+    var L=copie.copie.filter(function(k){return quali==='tutte'||k.motivo===quali}),g='';
+    if(!L.length)W.appendChild(el('p','a-nota',quali==='tutte'?'Ancora nessuna copia: si salvano a ogni morte e uscita, e ogni 10 minuti di gioco.':'Nessuna morte negli ultimi giorni.'));
+    var c=null;L.forEach(function(k){
+      var h=giornoDi(k.quando);if(h!==g){g=h;c=box('a-copie',h);c.style.marginTop='16px';W.appendChild(c)}
+      var r=el('button','a-riga'+(k.motivo==='Morte'?' morte':''));r.type='button';r.dataset.k='c'+k.id;r.setAttribute('aria-expanded',aperta===k.id);r.onclick=function(){apriCopia(k)};
+      r.appendChild(el('b',null,ora(k.quando)));r.appendChild(el('span','m',k.motivo));r.appendChild(el('span',null,k.pezzi+(k.pezzi===1?' casella piena':' caselle piene')));r.appendChild(el('span','l',k.luogo));c.appendChild(r);
+      if(aperta===k.id)c.appendChild(dentro(k));
+    });
+  }
+
+  /* ---- Giocatori ---- */
+  function barra(b,nome,v,max){
+    var d=el('div','a-barre'),x=el('div'),e=el('em'),i=el('i');x.appendChild(el('span',null,nome));x.appendChild(el('b',null,v==null?'—':num(v)+' / '+num(max)));i.style.width=(v==null?0:Math.min(100,v/max*100))+'%';e.appendChild(i);x.appendChild(e);d.appendChild(x);b.appendChild(d);
+  }
+  function pulisci(t){return String(t==null?'':t).replace(/<[^>]*>/g,'').replace(/[&§][0-9a-fk-or]/gi,'')}
+  function vGiocatori(){
+    if(!chi)return vElenco();testaChi();
+    if(!ficha){if(!errore)W.appendChild(el('p','a-nota','Caricamento…'));return}
+    var c=ficha.condizioni,s=c.salute,g=el('div','a-griglia'),st=ficha.statistiche||{},l=ficha.lavoro;
+    var b=box('m','Condizioni');nota(b,c.inGioco?'In gioco, dati in diretta':c.quando?'Non in gioco, dati del '+quando(c.quando):'Fame e sete si sanno dalla prossima volta che gioca');
+    if(c.vita!=null){barra(b,'Vita',c.vita,c.vitaMax);barra(b,'Fame (20 = sazio)',c.fame,20);barra(b,'Sete (20 = dissetato)',c.sete,20)}g.appendChild(b);
+    b=box('m','Malattie');
+    if(!s)nota(b,'Dati dell\'ospedale non disponibili.');
+    else if(!s.malattie.length)nota(b,'Nessuna malattia in corso.');
+    else s.malattie.forEach(function(m){b.appendChild(el('p','a-mal',m.nome));nota(b,'Stadio '+m.stadio+(m.stadi?' di '+m.stadi:'')+', dal '+quando(m.dal)+(m.farmaci.length?'. Cura: '+m.farmaci.join(' o ')+', dosi '+m.dosi+' di '+m.dosiServono:'. Si cura solo in ospedale'))});
+    if(s&&s.immunita.length)nota(b,'Immune a: '+s.immunita.map(function(i){return i[0]+' fino al '+quando(i[1])}).join(', '));g.appendChild(b);
+    if(s){b=box('m','Cartella clinica');b.appendChild(tab(['Paziente',''],[['Allergia',s.tessera?pulisci(s.allergia)||'Nessuna':'Mai registrato in ospedale'],['Gruppo sanguigno',s.gruppo||'—'],['Tessera',s.tessera||'—']].concat(s.fratture.length?s.fratture.map(function(f){return [f.osso,(f.tipo||'Frattura')+(f.gesso?', con gesso':', senza gesso')]}):[['Fratture','Nessuna']])));g.appendChild(b)}
+    b=box('m','Personaggio');b.appendChild(tab(['Dati',''],[['Lavoro',l&&l.aziendaNome?pulisci(l.ruoloNome)+', '+pulisci(l.aziendaNome):'Disoccupato'],['Conto',ficha.conto?E0.format(ficha.conto.saldo):'Nessuno'],['Tempo di gioco',st.minutiGiocati!=null?durata(st.minutiGiocati):'—'],['Morti',st.morti!=null?num(st.morti):'—'],['Primo accesso',st.primoAccesso?quando(st.primoAccesso):'—'],[c.inGioco?'Si trova a':'Ultima posizione',c.luogo||'—']]));g.appendChild(b);
+    g.style.marginTop='16px';W.appendChild(g);
+  }
+
+  function disegna(){
+    W.textContent='';
+    var t=el('div','a-testa'),n=el('div');n.appendChild(el('p','eyebrow','Solo da Admin in su'));n.appendChild(el('h2',null,'Staff'));t.appendChild(n);W.appendChild(t);
+    if(problema){var p=el('p','a-nota',problema+' ');if(problema.indexOf('Entra')===0){var a=el('a',null,'Vai al login');a.href='#area';p.appendChild(a)}W.appendChild(p);if(chiuso)return}
+    t.appendChild(scelta('Sezione',SCHEDE,scheda,'s',function(k){location.hash=k==='analytics'?'#staff':'#staff/'+k}));
+    if(scheda==='inventari')return vInventari();
+    if(scheda==='giocatori')return vGiocatori();
+    if(dati)W.appendChild(scelta('Periodo',[7,30,90].map(function(k){return [k,k+' giorni']}),giorni,'g',function(k){giorni=k;ridisegna();carica()}));
+    if(!dati){if(!problema)W.appendChild(el('p','a-nota','Caricamento…'));return}
+    if(dati.giorni!==giorni){W.appendChild(el('p','a-nota','Caricamento…'));return}
+    if(Date.now()-dati.inizio<giorni*864e5)W.appendChild(el('p','a-nota','Accessi, morti e visite si contano dal '+quando(dati.inizio)+'. Nuovi giocatori ed economia anche da prima.'));
+    var g=el('div','a-griglia');g.style.marginTop='16px';bAdesso(g);bTotali(g);g.appendChild(bAndamento());g.appendChild(b24());g.appendChild(bOre());bGiocatori(g);bEconomia(g);bStaff(g);W.appendChild(g);
+  }
+  function ridisegna(){var f=document.activeElement,k=f&&W.contains(f)&&f.dataset.k,y=scrollY;disegna();if(k){var q=W.querySelector('[data-k="'+k+'"]');if(q){q.focus({preventScroll:true});if(q.type==='search')q.setSelectionRange(q.value.length,q.value.length)}}scrollTo(0,y)}
+  function carica(){
+    if(document.hidden)return;var io=++scorsa;
+    fetch(API+'/api/analytics?giorni='+giorni,{credentials:'include',cache:'no-store'}).then(function(r){
+      if(r.status===401||r.status===403){blocca(r.status);throw problema}
+      if(!r.ok)throw 0;return r.json()}).then(function(j){if(!j||!j.ok||!j.serie)throw 0;if(io!==scorsa)return;dati=j;problema='';chiuso=false})
+      .catch(function(e){if(io===scorsa)problema=typeof e==='string'?e:'Server non raggiungibile o Portale da aggiornare. Riprovo tra poco.'})
+      .then(function(){if(io===scorsa&&!S.hidden&&(scheda==='analytics'||chiuso)&&!W.querySelector('.leg:not([hidden])'))ridisegna()});
+  }
+  function permesso(){fetch(API+'/api/me',{credentials:'include',cache:'no-store'}).then(function(r){return r.json()}).then(function(m){L.hidden=!(m&&m.zonaStaff)}).catch(function(){})}
+  function visita(){
+    var h=location.hash.slice(1).split(/[?/]/)[0].replace('update-admin','update'),p=PAGINE[h]?h:h==='staff'||h==='analytics'?'':'home';
+    if(!p||p===contata)return;contata=p;fetch(API+'/api/visita',{method:'POST',body:new URLSearchParams({pagina:p})}).catch(function(){});
+  }
+  function route(){
+    if(location.hash==='#analytics')history.replaceState(null,'','#staff');
+    var h=location.hash.split('/'),on=h[0]==='#staff',prima=scheda;document.body.classList.toggle('mostra-analytics',on);S.hidden=!on;clearInterval(timer);visita();
+    if(!on)return;
+    scheda=SCHEDE.some(function(v){return v[0]===h[1]})?h[1]:'analytics';
+    if(scheda!==prima){copie=null;ficha=null;aperta=null;conferma=false;esito='';errore=''}
+    disegna();scrollTo(0,0);aggiorna();timer=setInterval(aggiorna,scheda==='analytics'?30000:10000);
+  }
+  function aggiorna(){
+    if(scheda==='analytics')carica();else if(!chi)caricaElenco();else if(!(scheda==='inventari'&&aperta))caricaChi();
+  }
+  addEventListener('hashchange',route);permesso();route();
 })();
 </script>
 </body>
